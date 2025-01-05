@@ -1,18 +1,27 @@
 import React from 'react'
 import { View, Text, StyleSheet } from 'react-native'
+import { Image, ImageSource } from 'expo-image'
+import NumberInput from './number-input'
 
 type settingsCardProps = {
     title: string,
+    icon: ImageSource,
+    value: number,
+    valueType?: string
 }
 
-export default function SettingsCard({title} : settingsCardProps) {
+export default function SettingsCard({title, icon, value, valueType} : settingsCardProps) {
   return (
     <View style={settingsCardStyle.mainContainer}>
+        <View style={settingsCardStyle.textSection}>
+        <Image source={icon} style={settingsCardStyle.icon}/>
         <Text style={settingsCardStyle.title}>{title}</Text>
+        </View>
+
+        <NumberInput value={value} />
     </View>
   )
 }
-
 
 const settingsCardStyle = StyleSheet.create({
     mainContainer: {
@@ -21,15 +30,23 @@ const settingsCardStyle = StyleSheet.create({
         width: "100%",
         flexDirection:"row",
         borderRadius: 12,
-        backgroundColor: "#2B3035"
+        backgroundColor: "#2B3035",
+        gap: "auto"
+    },
+    textSection: {
+        width: "60%",
+        flexDirection: "row",
+        gap: 8,
     },
     title: {
-
-        width:"100%",
         fontFamily: "Russo One",
         fontSize: 16,
         color: "#fff",
         textTransform: "uppercase",
+    },
+    icon:{
+        width: 40,
+        height: 40
     }
 
 })

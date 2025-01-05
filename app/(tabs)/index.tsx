@@ -2,18 +2,9 @@ import SettingsCard from "@/components/settings-card";
 import { Text, View, ScrollView } from "react-native";
 import { StyleSheet } from "react-native";
 import { type ImageSource } from "expo-image";
+import SettingsCardList from "@/components/settings-card-list";
 
-const workoutSettingsData = [
-  {
-    id: 1,
-    title: "Prepare",
-  },
-];
 
-type workoutSettingsData = {
-  id: number;
-  title: string;
-};
 
 export default function Index() {
   return (
@@ -23,11 +14,7 @@ export default function Index() {
         <Text style={indexStyles.subtitle}> Set up your workout</Text>
       </View>
       <View style={indexStyles.settingsContainer}>
-        <ScrollView>
-          {workoutSettingsData.map((item: workoutSettingsData) => {
-            return <SettingsCard key={item.id} title={item.title} />;
-          })}
-        </ScrollView>
+        <SettingsCardList />
       </View>
     </View>
   );
@@ -60,7 +47,6 @@ const indexStyles = StyleSheet.create({
     flex: 1,
     justifyContent: "flex-start",
     alignItems: "flex-start",
-    width: "100%",
     gap: 8,
   },
 });
