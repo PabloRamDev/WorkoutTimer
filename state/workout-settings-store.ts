@@ -32,7 +32,7 @@ export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => (
     {
       id: 4,
       title: "Cycles",
-      value: 1,
+      value: 8,
       icon: require("../assets/images/cycle.png"),
       valueType: workoutSettingValueEnum.MULTIPLICATOR,
     },

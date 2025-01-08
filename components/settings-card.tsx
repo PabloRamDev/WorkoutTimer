@@ -30,7 +30,8 @@ const settingsCardStyle = StyleSheet.create({
         flexDirection:"row",
         borderRadius: 12,
         backgroundColor: "#2B3035",
-        gap: "auto"
+        gap: "auto",
+        height: "auto",
     },
     textSection: {
         width: "60%",

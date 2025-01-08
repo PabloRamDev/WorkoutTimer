@@ -3,6 +3,7 @@ import { Text, View, ScrollView } from "react-native";
 import { StyleSheet } from "react-native";
 import { type ImageSource } from "expo-image";
 import SettingsCardList from "@/components/settings-card-list";
+import MainActionButton from "@/components/main-action-button";
 
 
 
@@ -15,6 +16,9 @@ export default function Index() {
       </View>
       <View style={indexStyles.settingsContainer}>
         <SettingsCardList />
+      </View>
+      <View style={indexStyles.mainButtonContainer}>
+    <MainActionButton title="start" icon="bolt" callback={() => alert("Main button pressed")}/>
       </View>
     </View>
   );
@@ -45,8 +49,18 @@ const indexStyles = StyleSheet.create({
   },
   settingsContainer: {
     flex: 1,
+    display: "flex",
     justifyContent: "flex-start",
     alignItems: "flex-start",
     gap: 8,
   },
+  mainButtonContainer: {
+    display: "flex",
+    alignSelf: "flex-end",
+    marginStart: "100%",
+    width: "100%",
+    height: "auto",
+    marginBottom: 20
+    
+  }
 });

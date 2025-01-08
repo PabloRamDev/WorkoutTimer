@@ -22,6 +22,7 @@ export default function SettingsCardList() {
 
 const settingsCardListStyles = StyleSheet.create({
     container: {
+      flexGrow: 1,
         justifyContent: "center",
         alignItems: "center",
         gap: 8,
