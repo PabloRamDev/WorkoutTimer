@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, View, Text } from "react-native";
 import dayjs from "dayjs";
 import { workoutSettingValueEnum } from "@/types/settings-card";
 import duration from 'dayjs/plugin/duration';
+import { Link } from "expo-router";
 
 type mainActionButtonProps = PropsWithChildren<{
   title: string;
@@ -38,6 +39,7 @@ export default function MainActionButton({
     
 
   return (
+    <Link href="/timer" asChild>
     <Pressable onPress={callback} style={mainActionButtonStyles.container}>
       <View style={mainActionButtonStyles.textContainer}>
         <View style={mainActionButtonStyles.titleSection}>
@@ -47,6 +49,7 @@ export default function MainActionButton({
         <Text style={mainActionButtonStyles.subtitleText}>{`${getTotalTime()} • ${cycles && sets ? cycles?.value * sets?.value : ""} intervals ${sets?.value !== 1 ? `• ${sets?.value} sets` : ""}`}</Text>
       </View>
     </Pressable>
+    </Link>
   );
 }
 

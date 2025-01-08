@@ -1,5 +1,5 @@
 import SettingsCard from "@/components/settings-card";
-import { Text, View, ScrollView } from "react-native";
+import { Text, View, ScrollView, SafeAreaView } from "react-native";
 import { StyleSheet } from "react-native";
 import { type ImageSource } from "expo-image";
 import SettingsCardList from "@/components/settings-card-list";
@@ -9,7 +9,8 @@ import MainActionButton from "@/components/main-action-button";
 
 export default function Index() {
   return (
-    <View style={indexStyles.mainContainer}>
+    <SafeAreaView style={indexStyles.safeArea}>
+      <View style={indexStyles.mainContainer}>
       <View style={indexStyles.titleContainer}>
         <Text style={indexStyles.title}>The Workout Timer</Text>
         <Text style={indexStyles.subtitle}> Set up your workout</Text>
@@ -20,7 +21,8 @@ export default function Index() {
       <View style={indexStyles.mainButtonContainer}>
     <MainActionButton title="start" icon="bolt" callback={() => alert("Main button pressed")}/>
       </View>
-    </View>
+      </View>
+    </SafeAreaView>
   );
 }
 
@@ -35,10 +37,13 @@ const indexStyles = StyleSheet.create({
     color: "#E6FD54",
     fontSize: 16,
   },
+  safeArea: {
+    flex: 1,
+    backgroundColor: "#1D2126",
+  },
   mainContainer: {
     flex: 1,
     padding: 16,
-    backgroundColor: "#1D2126",
     justifyContent: "flex-start",
     alignItems: "flex-start",
     gap: 16,
@@ -60,7 +65,6 @@ const indexStyles = StyleSheet.create({
     marginStart: "100%",
     width: "100%",
     height: "auto",
-    marginBottom: 20
     
   }
 });

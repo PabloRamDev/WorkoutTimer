@@ -1,10 +1,51 @@
 import React from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, StyleSheet, SafeAreaView } from 'react-native'
 
 export default function Timer() {
   return (
-    <View>
-        <Text> Timer </Text>
-    </View>
+    <SafeAreaView style={timerStyles.mainContainer}>
+        <Text > Timer </Text>
+    </SafeAreaView>
   )
 }
+
+const timerStyles = StyleSheet.create({
+  title: {
+    fontFamily: "Russo One",
+    color: "#fff",
+    fontSize: 32,
+  },
+  subtitle: {
+    fontFamily: "Russo One",
+    color: "#E6FD54",
+    fontSize: 16,
+  },
+  mainContainer: {
+    flex: 1,
+    padding: 16,
+    backgroundColor: "#E6FD54",
+    justifyContent: "flex-start",
+    alignItems: "flex-start",
+    gap: 16,
+  },
+  titleContainer: {
+    justifyContent: "flex-start",
+    alignItems: "flex-start",
+  },
+  settingsContainer: {
+    flex: 1,
+    display: "flex",
+    justifyContent: "flex-start",
+    alignItems: "flex-start",
+    gap: 8,
+  },
+  mainButtonContainer: {
+    display: "flex",
+    alignSelf: "flex-end",
+    marginStart: "100%",
+    width: "100%",
+    height: "auto",
+    marginBottom: 20
+    
+  }
+});
