@@ -1,16 +1,15 @@
 import React from 'react'
-import { View, Text, StyleSheet } from 'react-native'
+import { View, Text, StyleSheet, NativeSyntheticEvent, TextInputChangeEventData } from 'react-native'
 import { Image, ImageSource } from 'expo-image'
 import NumberInput from './number-input'
+import { settingsCardProps } from '@/types/settings-card'
+import { useWorkoutSettingsStore } from '@/state/workout-settings-store'
 
-type settingsCardProps = {
-    title: string,
-    icon: ImageSource,
-    value: number,
-    valueType?: string
-}
 
-export default function SettingsCard({title, icon, value, valueType} : settingsCardProps) {
+export default function SettingsCard(props : settingsCardProps) {
+
+    const {id, icon, title, value} = props;
+
   return (
     <View style={settingsCardStyle.mainContainer}>
         <View style={settingsCardStyle.textSection}>
@@ -18,7 +17,7 @@ export default function SettingsCard({title, icon, value, valueType} : settingsC
         <Text style={settingsCardStyle.title}>{title}</Text>
         </View>
 
-        <NumberInput value={value} />
+        <NumberInput id={id}/>
     </View>
   )
 }
@@ -39,6 +38,7 @@ const settingsCardStyle = StyleSheet.create({
         gap: 8,
     },
     title: {
+        flex: 1,
         fontFamily: "Russo One",
         fontSize: 16,
         color: "#fff",

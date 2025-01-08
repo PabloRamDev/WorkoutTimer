@@ -1,7 +1,60 @@
+import { workoutSettingsState, workoutSettingValueEnum } from "@/types/settings-card";
 import { create } from "zustand";
 
-const workoutSettingsStore = create((get, set) => {
+interface WorkoutSettingsStore {
+  settings: workoutSettingsState[];
+  updateSettings: (id: number, updatedItem: workoutSettingsState) => void;
+}
 
-    settings: []
-    
-})
+export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => ({
+  settings: [
+    {
+      id: 1,
+      title: "Preparation",
+      value: 10,
+      icon: require("../assets/images/squat-icon.png"),
+      valueType: workoutSettingValueEnum.TIME,
+    },
+    {
+      id: 2,
+      title: "Work",
+      value: 10,
+      icon: require("../assets/images/work-icon.png"),
+      valueType: workoutSettingValueEnum.TIME,
+    },
+    {
+      id: 3,
+      title: "Rest",
+      value: 10,
+      icon: require("../assets/images/rest.png"),
+      valueType: workoutSettingValueEnum.TIME,
+    },
+    {
+      id: 4,
+      title: "Cycles",
+      value: 1,
+      icon: require("../assets/images/cycle.png"),
+      valueType: workoutSettingValueEnum.MULTIPLICATOR,
+    },
+    {
+      id: 5,
+      title: "Sets",
+      value: 1,
+      icon: require("../assets/images/set.png"),
+      valueType: workoutSettingValueEnum.MULTIPLICATOR,
+    },
+    {
+      id: 6,
+      title: "Rest Between Sets",
+      value: 10,
+      icon: require("../assets/images/rest-between-sets.png"),
+      valueType: workoutSettingValueEnum.MULTIPLICATOR,
+    },
+  ],
+  updateSettings: (id, updatedItem) =>
+    set((state) => ({
+      settings: state.settings.map((item) =>
+        item.id === id ? updatedItem : item
+      ),
+    })),
+}));
