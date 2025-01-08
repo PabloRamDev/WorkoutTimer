@@ -4,7 +4,9 @@ import { View, Text, StyleSheet, SafeAreaView } from 'react-native'
 export default function Timer() {
   return (
     <SafeAreaView style={timerStyles.mainContainer}>
-        <Text > Timer </Text>
+       <View style={timerStyles.mainContainer}>
+
+       </View>
     </SafeAreaView>
   )
 }
@@ -23,7 +25,7 @@ const timerStyles = StyleSheet.create({
   mainContainer: {
     flex: 1,
     padding: 16,
-    backgroundColor: "#E6FD54",
+    backgroundColor: "#75FB95",
     justifyContent: "flex-start",
     alignItems: "flex-start",
     gap: 16,
