@@ -1,31 +1,39 @@
-import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
-import { MaterialIcons } from "@expo/vector-icons";
 import React, { PropsWithChildren } from "react";
 import { Pressable, StyleSheet, View, Text } from "react-native";
-import dayjs from "dayjs";
+import { Link, router } from "expo-router";
+import { MaterialIcons } from "@expo/vector-icons";
 import { workoutSettingValueEnum } from "@/types/settings-card";
+import { useWorkoutTimerStore } from "@/state/workout-timer-store";
+import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
+import dayjs from "dayjs";
 import duration from "dayjs/plugin/duration";
-import { Link } from "expo-router";
 
 type mainActionButtonProps = PropsWithChildren<{
   title: string;
   icon: keyof typeof MaterialIcons.glyphMap;
-  callback: () => void;
 }>;
 
 export default function MainActionButton({
   title,
   icon,
-  callback,
 }: mainActionButtonProps) {
   dayjs.extend(duration);
+
   const { settings } = useWorkoutSettingsStore();
+  const { setCurrentInterval, setWorkRestIntervals } = useWorkoutTimerStore();
+
   const timeBasedSettings = settings.filter(
     (setting) =>
-      setting.valueType === workoutSettingValueEnum.TIME && setting.id !== 1
+      setting.valueType === workoutSettingValueEnum.TIME &&
+      setting.id !== 1 &&
+      setting.id !== 6
   );
-  const cycles = settings.find((setting) => setting.id === 4);
-  const sets = settings.find((setting) => setting.id === 5);
+
+  const preparation = settings[0];
+
+  const cycles = settings[3];
+  const sets = settings[4];
+  const restBetweenSets = settings[5];
 
   const getTotalTime = () => {
     const totalSeconds = timeBasedSettings.reduce(
@@ -41,23 +49,39 @@ export default function MainActionButton({
     return dayjs.duration(totalSeconds, "seconds").format("mm:ss");
   };
 
+  const mainButtonCallback = () => {
+    const intervals = [preparation];
+
+    for (let i = 0; i < sets.value; i++) {
+      for (let j = 0; j < cycles.value; j++) {
+        intervals.push(...timeBasedSettings);
+      }
+      intervals.push(restBetweenSets);
+    }
+
+    setCurrentInterval(preparation, 0)
+    setWorkRestIntervals(intervals)
+
+  };
+
   return (
-    <Link href="/timer" asChild>
-      <Pressable onPress={callback} style={mainActionButtonStyles.container}>
-        <View style={mainActionButtonStyles.textContainer}>
-          <View style={mainActionButtonStyles.titleSection}>
-            <Text style={mainActionButtonStyles.titleText}>{title}</Text>
-            <MaterialIcons name={icon} size={24} color="#1D2126" />
-          </View>
-          <Text
-            style={mainActionButtonStyles.subtitleText}
-          >{`${getTotalTime()} • ${
-            cycles && sets ? cycles?.value * sets?.value : ""
-          } intervals ${
-            sets?.value !== 1 ? `• ${sets?.value} sets` : ""
-          }`}</Text>
+    <Link href={"/timer"} asChild>
+    <Pressable
+      onPress={mainButtonCallback}
+      style={mainActionButtonStyles.container}
+    >
+      <View style={mainActionButtonStyles.textContainer}>
+        <View style={mainActionButtonStyles.titleSection}>
+          <Text style={mainActionButtonStyles.titleText}>{title}</Text>
+          <MaterialIcons name={icon} size={24} color="#1D2126" />
         </View>
-      </Pressable>
+        <Text
+          style={mainActionButtonStyles.subtitleText}
+        >{`${getTotalTime()} • ${
+          cycles && sets ? cycles?.value * sets?.value : ""
+        } intervals ${sets?.value !== 1 ? `• ${sets?.value} sets` : ""}`}</Text>
+      </View>
+    </Pressable>
     </Link>
   );
 }

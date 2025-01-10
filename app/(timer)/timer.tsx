@@ -1,3 +1,4 @@
+import BackButton from '@/components/back-button';
 import React from 'react'
 import { View, Text, StyleSheet, SafeAreaView } from 'react-native'
 
@@ -5,7 +6,7 @@ export default function Timer() {
   return (
     <SafeAreaView style={timerStyles.mainContainer}>
        <View style={timerStyles.mainContainer}>
-
+    <BackButton href='' />
        </View>
     </SafeAreaView>
   )

@@ -1,13 +1,16 @@
-import SettingsCard from "@/components/settings-card";
-import { Text, View, ScrollView, SafeAreaView } from "react-native";
+
+import { Text, View, SafeAreaView } from "react-native";
 import { StyleSheet } from "react-native";
-import { type ImageSource } from "expo-image";
+import { router } from "expo-router";
 import SettingsCardList from "@/components/settings-card-list";
 import MainActionButton from "@/components/main-action-button";
 
 
 
+
 export default function Index() {
+
+
   return (
     <SafeAreaView style={indexStyles.safeArea}>
       <View style={indexStyles.mainContainer}>
@@ -19,7 +22,7 @@ export default function Index() {
         <SettingsCardList />
       </View>
       <View style={indexStyles.mainButtonContainer}>
-    <MainActionButton title="start" icon="bolt" callback={() => alert("Main button pressed")}/>
+    <MainActionButton title="start" icon="bolt"/>
       </View>
       </View>
     </SafeAreaView>

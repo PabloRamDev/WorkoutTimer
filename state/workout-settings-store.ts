@@ -48,7 +48,7 @@ export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => (
       title: "Rest Between Sets",
       value: 10,
       icon: require("../assets/images/rest-between-sets.png"),
-      valueType: workoutSettingValueEnum.MULTIPLICATOR,
+      valueType: workoutSettingValueEnum.TIME,
     },
   ],
   updateSettings: (id, updatedItem) =>
