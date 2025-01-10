@@ -7,8 +7,8 @@ interface WorkoutTimerStore {
     currentInterval: currentInterval | null,
     workRestIntervals: workoutSettingsState[] | [],
     setCurrentInterval: (interval: workoutSettingsState, index: number) => void,
+    setWorkRestIntervals: (intervals: workoutSettingsState[]) => void,
     updateCurrentInterval: (time: number, status: workoutTimerStatus) => void;
-    updateWorkRestIntervals: (id: number) => void;
 }
 
 export const useWorkoutTimerStore = create<WorkoutTimerStore>()((set) => ({
@@ -31,8 +31,7 @@ export const useWorkoutTimerStore = create<WorkoutTimerStore>()((set) => ({
     } : {}
 
     )),
-    updateWorkRestIntervals: (id) => set((state) => ({
-        workRestIntervals: state.workRestIntervals?.filter(item => item.id !== id)
-    }))
- 
+    setWorkRestIntervals: (intervals) => set((state) => ({
+        workRestIntervals: intervals
+    })),
 }));
