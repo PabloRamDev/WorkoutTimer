@@ -1,8 +1,10 @@
 import BackButton from "@/components/timer/back-button";
 import TimerComponent from "@/components/timer/timer-component";
+import TimerIntervalName from "@/components/timer/timer-interval-name";
 import TotalTimeComponent from "@/components/timer/total-time-component";
 import { useWorkoutTimerStore } from "@/state/workout-timer-store";
 import { workoutTimerStatus } from "@/types/workout-timer";
+import { ImageSource } from "expo-image";
 import React, { useEffect } from "react";
 import { View, Text, StyleSheet, SafeAreaView } from "react-native";
 
@@ -27,7 +29,14 @@ export default function Timer() {
         <BackButton href="" />
         <View style={timerStyles.timerContainer}>
           <TotalTimeComponent />
-          <TimerComponent time={currentInterval ? currentInterval.time : 0} />
+          {
+            currentInterval && currentInterval?.item !== null ? <>
+                      <TimerComponent time={currentInterval.time} />
+                      <TimerIntervalName title={currentInterval.item.title} icon={currentInterval.item.iconDark as ImageSource}  />
+
+            </> : null
+          }
+
         </View>
       </View>
     </SafeAreaView>
@@ -52,16 +61,19 @@ const timerStyles = StyleSheet.create({
     backgroundColor: "#75FB95",
     justifyContent: "flex-start",
     alignItems: "flex-start",
-    gap: 16,
+    gap: 8,
   },
   titleContainer: {
     justifyContent: "flex-start",
     alignItems: "flex-start",
   },
   timerContainer: {
+    display: "flex",
+    flexDirection: "column",
     width: "100%",
     justifyContent: "center",
     alignItems: "center",
+    gap: 0
   },
   mainButtonContainer: {
     display: "flex",

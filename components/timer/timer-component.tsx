@@ -19,11 +19,14 @@ const timerComponentStyles = StyleSheet.create({
     display: "flex",
     flexDirection: "column",
     justifyContent: "center",
-    alignItems: "center"
+    alignItems: "center",
+    marginVertical: -16
   },
   timerText: {
+    verticalAlign: "middle",
+    alignSelf: "center",
     fontFamily: "Russo One",
-    fontSize: 160,
+    fontSize: 155,
     color: "#1D2126"
   }
 })

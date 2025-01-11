@@ -20,19 +20,19 @@ export default function TimerIntervalName({title, icon} : timerIntervalNameProps
 
 const timerIntervalNameStyles = StyleSheet.create({
     container: {
-        width: "60%",
+        display: "flex",
         flexDirection: "row",
-        gap: 8,
+        justifyContent: "space-around",
+        gap: 4,
     },
     title: {
-        flex: 1,
         fontFamily: "Russo One",
-        fontSize: 16,
-        color: "#fff",
+        fontSize: 32,
+        color: "#1D2126",
         textTransform: "uppercase",
     },
     icon:{
-        width: 40,
-        height: 40
+        width: 32,
+        height: 32
     }
 })

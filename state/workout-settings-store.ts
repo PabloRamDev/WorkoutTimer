@@ -13,6 +13,7 @@ export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => (
       title: "Preparation",
       value: 10,
       icon: require("../assets/images/squat-icon.png"),
+      iconDark: require("../assets/images/preparation-dark.png"),
       valueType: workoutSettingValueEnum.TIME,
     },
     {
@@ -20,6 +21,7 @@ export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => (
       title: "Work",
       value: 10,
       icon: require("../assets/images/work-icon.png"),
+      iconDark: require("../assets/images/workout-icon-dark.png"),
       valueType: workoutSettingValueEnum.TIME,
     },
     {
@@ -27,6 +29,7 @@ export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => (
       title: "Rest",
       value: 10,
       icon: require("../assets/images/rest.png"),
+      iconDark: require("../assets/images/rest-dark.png"),
       valueType: workoutSettingValueEnum.TIME,
     },
     {
@@ -48,6 +51,7 @@ export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => (
       title: "Rest Between Sets",
       value: 10,
       icon: require("../assets/images/rest-between-sets.png"),
+      iconDark: require("../assets/images/rest-between-sets-dark.png"),
       valueType: workoutSettingValueEnum.TIME,
     },
   ],

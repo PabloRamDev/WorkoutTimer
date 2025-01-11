@@ -26,6 +26,7 @@ export type workoutSettingsState = {
     id: number;
     title: string,
     icon: ImageSource,
+    iconDark?: ImageSource, 
     value: number,
     valueType: workoutSettingValueEnum;
 }
