@@ -1,15 +1,35 @@
-import BackButton from '@/components/back-button';
-import React from 'react'
-import { View, Text, StyleSheet, SafeAreaView } from 'react-native'
+import BackButton from "@/components/timer/back-button";
+import TimerComponent from "@/components/timer/timer-component";
+import { useWorkoutTimerStore } from "@/state/workout-timer-store";
+import { workoutTimerStatus } from "@/types/workout-timer";
+import React, { useEffect } from "react";
+import { View, Text, StyleSheet, SafeAreaView } from "react-native";
 
 export default function Timer() {
+  const { currentInterval, updateCurrentInterval } = useWorkoutTimerStore();
+
+  useEffect(() => {
+    if (currentInterval) {
+      const interval = setInterval(() => {
+        updateCurrentInterval(
+          currentInterval ? currentInterval.time - 1 : 0,
+          workoutTimerStatus.RUNNING
+        );
+      }, 1000);
+      return () => clearInterval(interval);
+    }
+  }, [currentInterval]);
+
   return (
     <SafeAreaView style={timerStyles.mainContainer}>
-       <View style={timerStyles.mainContainer}>
-    <BackButton href='' />
-       </View>
+      <View style={timerStyles.mainContainer}>
+        <BackButton href="" />
+        <View style={timerStyles.timerContainer}>
+          <TimerComponent time={currentInterval ? currentInterval.time : 0} />
+        </View>
+      </View>
     </SafeAreaView>
-  )
+  );
 }
 
 const timerStyles = StyleSheet.create({
@@ -26,6 +46,7 @@ const timerStyles = StyleSheet.create({
   mainContainer: {
     flex: 1,
     padding: 16,
+    width: "100%",
     backgroundColor: "#75FB95",
     justifyContent: "flex-start",
     alignItems: "flex-start",
@@ -35,12 +56,10 @@ const timerStyles = StyleSheet.create({
     justifyContent: "flex-start",
     alignItems: "flex-start",
   },
-  settingsContainer: {
-    flex: 1,
-    display: "flex",
-    justifyContent: "flex-start",
-    alignItems: "flex-start",
-    gap: 8,
+  timerContainer: {
+    width: "100%",
+    justifyContent: "center",
+    alignItems: "center",
   },
   mainButtonContainer: {
     display: "flex",
@@ -48,7 +67,6 @@ const timerStyles = StyleSheet.create({
     marginStart: "100%",
     width: "100%",
     height: "auto",
-    marginBottom: 20
-    
-  }
+    marginBottom: 20,
+  },
 });

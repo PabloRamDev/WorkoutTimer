@@ -2,13 +2,13 @@ import React from 'react'
 import { View, StyleSheet, Text } from 'react-native'
 
 type timerProps = {
-  time: string;
+  time: number;
 }
-export default function Timer({time} : timerProps) {
+export default function TimerComponent({time} : timerProps) {
   return (
     <View style={timerComponentStyles.container}>
       <Text style={timerComponentStyles.timerText}>
-{time}
+{time.toString()}
       </Text>
     </View>
   )
