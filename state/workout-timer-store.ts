@@ -1,44 +1,62 @@
-import { workoutSettingsState, workoutSettingValueEnum } from "@/types/settings-card";
+import {
+  workoutSettingsState,
+  workoutSettingValueEnum,
+} from "@/types/settings-card";
 import { workoutTimerStatus, currentInterval } from "@/types/workout-timer";
 import { create } from "zustand";
 import dayjs from "dayjs";
+import { Duration } from "dayjs/plugin/duration";
 
 interface WorkoutTimerStore {
-
-    currentInterval: currentInterval | null,
-    workRestIntervals: workoutSettingsState[] | [],
-    globalTimer: string,
-    setCurrentInterval: (interval: workoutSettingsState, index: number) => void,
-    setWorkRestIntervals: (intervals: workoutSettingsState[]) => void,
-    updateCurrentInterval: (time: number, status: workoutTimerStatus) => void;
-    setGlobalTimer: () => void;
+  currentInterval: currentInterval | null;
+  workRestIntervals: workoutSettingsState[] | [];
+  globalTimer: Duration | null;
+  setCurrentInterval: (interval: workoutSettingsState, index: number) => void;
+  setWorkRestIntervals: (intervals: workoutSettingsState[]) => void;
+  updateCurrentInterval: (time: number, status: workoutTimerStatus) => void;
+  setGlobalTimer: () => void;
+  globalTimerCountDown: () => void;
 }
 
 export const useWorkoutTimerStore = create<WorkoutTimerStore>()((set) => ({
+  currentInterval: null,
+  workRestIntervals: [],
+  globalTimer: null,
 
-    currentInterval: null,
-    workRestIntervals: [],
-    globalTimer: "",
-
-    setCurrentInterval: (interval, index) => set((state) => ({
-        currentInterval: {
-            index: index,
-            item: interval,
-            time: interval.value,
-            status: workoutTimerStatus.RUNNING
-        }
+  setCurrentInterval: (interval, index) =>
+    set((state) => ({
+      currentInterval: {
+        index: index,
+        item: interval,
+        time: interval.value,
+        status: workoutTimerStatus.RUNNING,
+      },
     })),
-    updateCurrentInterval: (time, status) => set((state) => (
-        state.currentInterval !== null ? {
-        currentInterval: {...state.currentInterval, time: time, status: status },
-        
-    } : {}
-    )),
-    setWorkRestIntervals: (intervals) => set((state) => ({
-        workRestIntervals: intervals
+  updateCurrentInterval: (time, status) =>
+    set((state) =>
+      state.currentInterval !== null
+        ? {
+            currentInterval: {
+              ...state.currentInterval,
+              time: time,
+              status: status,
+            },
+          }
+        : {}
+    ),
+  setWorkRestIntervals: (intervals) =>
+    set((state) => ({
+      workRestIntervals: intervals,
     })),
 
-    setGlobalTimer: () => set((state) => ({
-        globalTimer: dayjs.duration(state.workRestIntervals.reduce((acc, cv) => acc + cv.value, 0), "seconds").format("hh:mm:ss")
-}))
+  setGlobalTimer: () =>
+    set((state) => ({
+      globalTimer: dayjs.duration(
+        state.workRestIntervals.reduce((acc, cv) => acc + cv.value, 0),
+        "seconds"
+      ),
+    })),
+    globalTimerCountDown: () => set((state) => ({
+        globalTimer: state.globalTimer?.subtract(1, "second")
+    }))
 }));

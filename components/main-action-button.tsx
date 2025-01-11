@@ -20,7 +20,7 @@ export default function MainActionButton({
   dayjs.extend(duration);
 
   const { settings } = useWorkoutSettingsStore();
-  const { setCurrentInterval, setWorkRestIntervals } = useWorkoutTimerStore();
+  const { setCurrentInterval, setWorkRestIntervals, setGlobalTimer } = useWorkoutTimerStore();
 
   const timeBasedSettings = settings.filter(
     (setting) =>
@@ -56,11 +56,14 @@ export default function MainActionButton({
       for (let j = 0; j < cycles.value; j++) {
         intervals.push(...timeBasedSettings);
       }
-      intervals.push(restBetweenSets);
+      if(sets.value > 1){
+        intervals.push(restBetweenSets);
+      }
     }
 
     setCurrentInterval(preparation, 0)
     setWorkRestIntervals(intervals)
+    setGlobalTimer()
 
   };
 

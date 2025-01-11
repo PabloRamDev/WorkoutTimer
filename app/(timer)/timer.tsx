@@ -1,12 +1,13 @@
 import BackButton from "@/components/timer/back-button";
 import TimerComponent from "@/components/timer/timer-component";
+import TotalTimeComponent from "@/components/timer/total-time-component";
 import { useWorkoutTimerStore } from "@/state/workout-timer-store";
 import { workoutTimerStatus } from "@/types/workout-timer";
 import React, { useEffect } from "react";
 import { View, Text, StyleSheet, SafeAreaView } from "react-native";
 
 export default function Timer() {
-  const { currentInterval, updateCurrentInterval } = useWorkoutTimerStore();
+  const { currentInterval, updateCurrentInterval, setGlobalTimer } = useWorkoutTimerStore();
 
   useEffect(() => {
     if (currentInterval) {
@@ -25,6 +26,7 @@ export default function Timer() {
       <View style={timerStyles.mainContainer}>
         <BackButton href="" />
         <View style={timerStyles.timerContainer}>
+          <TotalTimeComponent />
           <TimerComponent time={currentInterval ? currentInterval.time : 0} />
         </View>
       </View>
