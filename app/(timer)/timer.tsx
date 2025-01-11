@@ -5,14 +5,25 @@ import TotalTimeComponent from "@/components/timer/total-time-component";
 import { useWorkoutTimerStore } from "@/state/workout-timer-store";
 import { workoutTimerStatus } from "@/types/workout-timer";
 import { ImageSource } from "expo-image";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, StyleSheet, SafeAreaView } from "react-native";
 
 export default function Timer() {
-  const { currentInterval, updateCurrentInterval, setGlobalTimer } = useWorkoutTimerStore();
+  const {
+    currentInterval,
+    updateCurrentInterval,
+    setCurrentInterval,
+    workRestIntervals,
+  } = useWorkoutTimerStore();
 
   useEffect(() => {
     if (currentInterval) {
+      if (currentInterval.time === 0) {
+        setCurrentInterval(
+          workRestIntervals[currentInterval.index + 1],
+          currentInterval.index + 1
+        );
+      }
       const interval = setInterval(() => {
         updateCurrentInterval(
           currentInterval ? currentInterval.time - 1 : 0,
@@ -29,14 +40,15 @@ export default function Timer() {
         <BackButton href="" />
         <View style={timerStyles.timerContainer}>
           <TotalTimeComponent />
-          {
-            currentInterval && currentInterval?.item !== null ? <>
-                      <TimerComponent time={currentInterval.time} />
-                      <TimerIntervalName title={currentInterval.item.title} icon={currentInterval.item.iconDark as ImageSource}  />
-
-            </> : null
-          }
-
+          {currentInterval && currentInterval?.item !== null ? (
+            <>
+              <TimerComponent time={currentInterval.time} />
+              <TimerIntervalName
+                title={currentInterval.item.title}
+                icon={currentInterval.item.iconDark as ImageSource}
+              />
+            </>
+          ) : null}
         </View>
       </View>
     </SafeAreaView>
@@ -73,7 +85,7 @@ const timerStyles = StyleSheet.create({
     width: "100%",
     justifyContent: "center",
     alignItems: "center",
-    gap: 0
+    gap: 0,
   },
   mainButtonContainer: {
     display: "flex",
