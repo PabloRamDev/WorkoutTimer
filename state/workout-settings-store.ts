@@ -1,4 +1,5 @@
 import { workoutSettingsState, workoutSettingValueEnum } from "@/types/settings-card";
+import { workoutTimerBackground } from "@/types/workout-timer";
 import { create } from "zustand";
 
 interface WorkoutSettingsStore {
@@ -15,6 +16,7 @@ export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => (
       icon: require("../assets/images/squat-icon.png"),
       iconDark: require("../assets/images/preparation-dark.png"),
       valueType: workoutSettingValueEnum.TIME,
+      backgroundColor: workoutTimerBackground["REST-BLUE"]
     },
     {
       id: 2,
@@ -23,6 +25,7 @@ export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => (
       icon: require("../assets/images/work-icon.png"),
       iconDark: require("../assets/images/workout-icon-dark.png"),
       valueType: workoutSettingValueEnum.TIME,
+      backgroundColor: workoutTimerBackground["WORK"]
     },
     {
       id: 3,
@@ -31,6 +34,7 @@ export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => (
       icon: require("../assets/images/rest.png"),
       iconDark: require("../assets/images/rest-dark.png"),
       valueType: workoutSettingValueEnum.TIME,
+      backgroundColor: workoutTimerBackground["REST"]
     },
     {
       id: 4,
@@ -53,6 +57,7 @@ export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => (
       icon: require("../assets/images/rest-between-sets.png"),
       iconDark: require("../assets/images/rest-between-sets-dark.png"),
       valueType: workoutSettingValueEnum.TIME,
+      backgroundColor: workoutTimerBackground["REST"]
     },
   ],
   updateSettings: (id, updatedItem) =>

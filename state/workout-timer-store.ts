@@ -2,7 +2,7 @@ import {
   workoutSettingsState,
   workoutSettingValueEnum,
 } from "@/types/settings-card";
-import { workoutTimerStatus, currentInterval } from "@/types/workout-timer";
+import { workoutTimerStatus, currentInterval, workoutTimerBackground } from "@/types/workout-timer";
 import { create } from "zustand";
 import dayjs from "dayjs";
 import { Duration } from "dayjs/plugin/duration";
@@ -30,6 +30,7 @@ export const useWorkoutTimerStore = create<WorkoutTimerStore>()((set) => ({
         item: interval,
         time: interval.value,
         status: workoutTimerStatus.RUNNING,
+        backgroundColor: interval.backgroundColor ?? workoutTimerBackground["REST"] ,
       },
     })),
   updateCurrentInterval: (time, status) =>

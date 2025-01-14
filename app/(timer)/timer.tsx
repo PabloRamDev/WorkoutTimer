@@ -1,4 +1,5 @@
 import BackButton from "@/components/timer/back-button";
+import TimerActionButton from "@/components/timer/timer-action-button";
 import TimerComponent from "@/components/timer/timer-component";
 import TimerIntervalName from "@/components/timer/timer-interval-name";
 import TotalTimeComponent from "@/components/timer/total-time-component";
@@ -35,8 +36,8 @@ export default function Timer() {
   }, [currentInterval]);
 
   return (
-    <SafeAreaView style={timerStyles.mainContainer}>
-      <View style={timerStyles.mainContainer}>
+    <SafeAreaView style={[timerStyles.mainContainer,{backgroundColor: currentInterval?.backgroundColor}]}>
+      <View style={[timerStyles.mainContainer,{backgroundColor: currentInterval?.backgroundColor}]}>
         <BackButton href="" />
         <View style={timerStyles.timerContainer}>
           <TotalTimeComponent />
@@ -50,6 +51,9 @@ export default function Timer() {
             </>
           ) : null}
         </View>
+        <View style={timerStyles.mainButtonContainer}>
+      <TimerActionButton />
+      </View>
       </View>
     </SafeAreaView>
   );
@@ -90,9 +94,8 @@ const timerStyles = StyleSheet.create({
   mainButtonContainer: {
     display: "flex",
     alignSelf: "flex-end",
-    marginStart: "100%",
+    marginTop: "100%",
     width: "100%",
     height: "auto",
-    marginBottom: 20,
   },
 });

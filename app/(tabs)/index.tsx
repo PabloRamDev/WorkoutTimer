@@ -68,6 +68,5 @@ const indexStyles = StyleSheet.create({
     marginStart: "100%",
     width: "100%",
     height: "auto",
-    
   }
 });

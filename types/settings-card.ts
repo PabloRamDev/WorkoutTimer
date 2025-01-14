@@ -1,4 +1,5 @@
 import { ImageSource } from "expo-image"
+import { workoutTimerBackground } from "./workout-timer";
 
 export type settingsCardProps = {
     id: number,
@@ -29,4 +30,5 @@ export type workoutSettingsState = {
     iconDark?: ImageSource, 
     value: number,
     valueType: workoutSettingValueEnum;
+    backgroundColor?: workoutTimerBackground;
 }

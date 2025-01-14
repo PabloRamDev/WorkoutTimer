@@ -9,8 +9,6 @@ import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 export default function SettingsCardList() {
 
   const { settings } = useWorkoutSettingsStore();
-
-  console.log(settings)
   return (
     <ScrollView contentContainerStyle={settingsCardListStyles.container}>
       {settings.map((item: workoutSettingsDataType) => {
