@@ -1,4 +1,5 @@
 import BackButton from "@/components/timer/back-button";
+import IntervalListComponent from "@/components/timer/interval-list-component";
 import TimerActionButton from "@/components/timer/timer-action-button";
 import TimerComponent from "@/components/timer/timer-component";
 import TimerIntervalName from "@/components/timer/timer-interval-name";
@@ -51,6 +52,9 @@ export default function Timer() {
             </>
           ) : null}
         </View>
+        <View style={timerStyles.listContainer} >
+          <IntervalListComponent />
+        </View>
         <View style={timerStyles.mainButtonContainer}>
       <TimerActionButton />
       </View>
@@ -83,6 +87,14 @@ const timerStyles = StyleSheet.create({
     justifyContent: "flex-start",
     alignItems: "flex-start",
   },
+  listContainer: {
+    display: "flex",
+    flexDirection: "column",
+    width: "100%",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "48%"
+  },
   timerContainer: {
     display: "flex",
     flexDirection: "column",
@@ -93,8 +105,9 @@ const timerStyles = StyleSheet.create({
   },
   mainButtonContainer: {
     display: "flex",
-    alignSelf: "flex-end",
-    marginTop: "100%",
+    position: "absolute",
+    bottom: 0,
+    alignSelf: "center",
     width: "100%",
     height: "auto",
   },
