@@ -1,29 +1,44 @@
-import { useWorkoutTimerStore } from '@/state/workout-timer-store'
-import React from 'react'
-import { View, ScrollView, Text, StyleSheet} from "react-native"
-import IntervalListItem from './interval-list-item'
+import React, { useEffect, useRef } from "react";
+import { useWorkoutTimerStore } from "@/state/workout-timer-store";
+import { View, ScrollView, Text, StyleSheet } from "react-native";
+import IntervalListItem from "./interval-list-item";
+import { FlatList } from "react-native";
+import { workoutSettingsState } from "@/types/settings-card";
 
 export default function IntervalListComponent() {
-    const {workRestIntervals} = useWorkoutTimerStore()
+  const { currentInterval, workRestIntervals } = useWorkoutTimerStore();
+  const intervalListRef = useRef<FlatList<workoutSettingsState>>(null);
+
+  useEffect(() => {
+    if (currentInterval?.index) {
+      intervalListRef.current?.scrollToIndex({
+        index: currentInterval.index,
+      });
+    }
+    return () => {};
+  }, [currentInterval]);
+
   return (
-    <ScrollView contentContainerStyle={intervalListStyles.container}>
-        {workRestIntervals.map((item, index) => {
-            return (
-                <IntervalListItem key={index} index={index} title={item.title}/>
-            )
-        })}
-    </ScrollView>
-  )
+    <FlatList
+      ref={intervalListRef}
+      contentContainerStyle={intervalListStyles.container}
+      keyExtractor={(item, index) => index.toString()}
+      data={workRestIntervals}
+      renderItem={(item) => (
+        <IntervalListItem
+          index={item.index}
+          title={item.item.title}
+          isActive={item.index === currentInterval?.index}
+        />
+      )}
+    />
+  );
 }
 
-
-
 const intervalListStyles = StyleSheet.create({
-    container: {
-      flexGrow: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        gap: 8,
-    },
-
-}) 
+  container: {
+    flexGrow: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+});

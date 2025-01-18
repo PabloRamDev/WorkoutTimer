@@ -46,7 +46,7 @@ const indexStyles = StyleSheet.create({
   },
   mainContainer: {
     flex: 1,
-    padding: 16,
+    paddingHorizontal: 16,
     justifyContent: "flex-start",
     alignItems: "flex-start",
     gap: 16,

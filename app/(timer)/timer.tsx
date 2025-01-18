@@ -8,7 +8,7 @@ import { useWorkoutTimerStore } from "@/state/workout-timer-store";
 import { workoutTimerStatus } from "@/types/workout-timer";
 import { ImageSource } from "expo-image";
 import React, { useEffect, useState } from "react";
-import { View, Text, StyleSheet, SafeAreaView } from "react-native";
+import { View, Text, StyleSheet, SafeAreaView, Vibration } from "react-native";
 
 export default function Timer() {
   const {
@@ -18,6 +18,10 @@ export default function Timer() {
     workRestIntervals,
   } = useWorkoutTimerStore();
 
+  const vibrate = () => {
+    Vibration.vibrate()
+  }
+
   useEffect(() => {
     if (currentInterval) {
       if (currentInterval.time === 0) {
@@ -25,6 +29,8 @@ export default function Timer() {
           workRestIntervals[currentInterval.index + 1],
           currentInterval.index + 1
         );
+      }else if(currentInterval.time <= 3){
+        vibrate();
       }
       const interval = setInterval(() => {
         updateCurrentInterval(
@@ -35,6 +41,7 @@ export default function Timer() {
       return () => clearInterval(interval);
     }
   }, [currentInterval]);
+
 
   return (
     <SafeAreaView style={[timerStyles.mainContainer,{backgroundColor: currentInterval?.backgroundColor}]}>
@@ -76,7 +83,7 @@ const timerStyles = StyleSheet.create({
   },
   mainContainer: {
     flex: 1,
-    padding: 16,
+    paddingHorizontal: 16,
     width: "100%",
     backgroundColor: "#75FB95",
     justifyContent: "flex-start",
@@ -93,7 +100,7 @@ const timerStyles = StyleSheet.create({
     width: "100%",
     justifyContent: "center",
     alignItems: "center",
-    height: "48%"
+    flex: 1,
   },
   timerContainer: {
     display: "flex",
@@ -105,8 +112,6 @@ const timerStyles = StyleSheet.create({
   },
   mainButtonContainer: {
     display: "flex",
-    position: "absolute",
-    bottom: 0,
     alignSelf: "center",
     width: "100%",
     height: "auto",

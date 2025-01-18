@@ -23,6 +23,7 @@ const timerIntervalNameStyles = StyleSheet.create({
         display: "flex",
         flexDirection: "row",
         justifyContent: "space-around",
+        alignItems: "center",
         gap: 4,
     },
     title: {
