@@ -39,7 +39,13 @@
           "backgroundColor": "#ffffff"
         }
       ],
-      "expo-audio"
+      "expo-audio",
+      [
+      "expo-font",
+      {
+        "fonts": ["node_modules/@expo-google-fonts/russo-one/RussoOne_400Regular.ttf"]
+      }
+    ]
     ],
     "experiments": {
       "typedRoutes": true
