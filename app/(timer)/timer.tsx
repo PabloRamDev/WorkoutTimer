@@ -1,3 +1,7 @@
+import React, { useEffect } from "react";
+import { ImageSource } from "expo-image";
+import { View, Text, StyleSheet, SafeAreaView, Vibration } from "react-native";
+import { AudioPlayer, useAudioPlayer } from 'expo-audio';
 import BackButton from "@/components/timer/back-button";
 import IntervalListComponent from "@/components/timer/interval-list-component";
 import TimerActionButton from "@/components/timer/timer-action-button";
@@ -6,9 +10,6 @@ import TimerIntervalName from "@/components/timer/timer-interval-name";
 import TotalTimeComponent from "@/components/timer/total-time-component";
 import { useWorkoutTimerStore } from "@/state/workout-timer-store";
 import { workoutTimerStatus } from "@/types/workout-timer";
-import { ImageSource } from "expo-image";
-import React, { useEffect, useState } from "react";
-import { View, Text, StyleSheet, SafeAreaView, Vibration } from "react-native";
 
 export default function Timer() {
   const {
@@ -22,6 +23,20 @@ export default function Timer() {
     Vibration.vibrate()
   }
 
+  const playAudio = (audioPlayer: AudioPlayer) => {
+    audioPlayer.seekTo(0);
+    audioPlayer.play();
+
+  }
+
+  const boxingBellSoundFx = require("@/assets/sound/boxing-bell.mp3");
+  const clockBeepSoundFx = require("@/assets/sound/clock-beep.mp3");
+  const refereeWhistleSoundFx = require("@/assets/sound/referee-whistle.mp3");
+
+  const boxingBellPlayer = useAudioPlayer(boxingBellSoundFx);
+  const clockBeepPlayer = useAudioPlayer(clockBeepSoundFx);
+  const refereeWhistlePlayer = useAudioPlayer(refereeWhistleSoundFx);
+
   useEffect(() => {
     if (currentInterval) {
       if (currentInterval.time === 0) {
@@ -29,8 +44,14 @@ export default function Timer() {
           workRestIntervals[currentInterval.index + 1],
           currentInterval.index + 1
         );
-      }else if(currentInterval.time <= 3){
+        if(currentInterval.item?.id === 2){
+          playAudio(boxingBellPlayer)
+        }else if (currentInterval.item?.id === 1 || currentInterval.item?.id === 3){
+          playAudio(refereeWhistlePlayer)
+        }
+      }else if(currentInterval.time > 0 && currentInterval.time <= 3 ){
         vibrate();
+        playAudio(clockBeepPlayer);
       }
       const interval = setInterval(() => {
         updateCurrentInterval(
