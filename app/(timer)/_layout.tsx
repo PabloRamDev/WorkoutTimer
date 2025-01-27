@@ -1,9 +1,13 @@
 import React from 'react'
 import { Tabs } from 'expo-router'
 import { StatusBar } from "expo-status-bar";
+import { useWorkoutTimerStore } from '@/state/workout-timer-store';
 
 
 export default function TabLayout() {
+    const {
+      currentInterval,
+    } = useWorkoutTimerStore();
   return (
     <>
     <Tabs screenOptions={({route}) => ({
@@ -16,7 +20,7 @@ export default function TabLayout() {
         })}>
         <Tabs.Screen name='timer' options={{href: null, headerShown: false}}/>
     </Tabs>
-    <StatusBar style='dark' backgroundColor='#E6FD54' />
+    <StatusBar style='dark' backgroundColor={ currentInterval?.backgroundColor ?? '#E6FD54'} />
     </>
   )
 }

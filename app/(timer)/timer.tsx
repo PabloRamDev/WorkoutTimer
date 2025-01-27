@@ -71,32 +71,6 @@ export default function Timer() {
     },
   });
 
-  // useEffect(() => {
-  //   if (currentInterval) {
-  //     if (currentInterval.time === 0) {
-  //       setCurrentInterval(
-  //         workRestIntervals[currentInterval.index + 1],
-  //         currentInterval.index + 1
-  //       );
-  //       if(currentInterval.item?.id === 2){
-  //         // playAudio(boxingBellPlayer)
-  //       }else if (currentInterval.item?.id === 1 || currentInterval.item?.id === 3){
-  //         // playAudio(refereeWhistlePlayer)
-  //       }
-  //     }else if(currentInterval.time > 0 && currentInterval.time <= 3 ){
-  //       vibrate();
-  //       // playAudio(clockBeepPlayer);
-  //     }
-  //     const interval = setInterval(() => {
-  //       updateCurrentInterval(
-  //         currentInterval ? currentInterval.time - 1 : 0,
-  //         workoutTimerStatus.RUNNING
-  //       );
-  //     }, 1000);
-  //     return () => clearInterval(interval);
-  //   }
-  // }, [currentInterval]);
-
   return (
     <SafeAreaView
       style={[
@@ -107,7 +81,7 @@ export default function Timer() {
       <View
         style={[
           timerStyles.mainContainer,
-          { backgroundColor: currentInterval?.backgroundColor },
+          // { backgroundColor: currentInterval?.backgroundColor },
         ]}
       >
         <BackButton href="" />
@@ -149,7 +123,6 @@ const timerStyles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 16,
     width: "100%",
-    backgroundColor: "#75FB95",
     justifyContent: "flex-start",
     alignItems: "flex-start",
     gap: 8,
