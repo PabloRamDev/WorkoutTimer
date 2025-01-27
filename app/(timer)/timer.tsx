@@ -11,6 +11,7 @@ import TotalTimeComponent from "@/components/timer/total-time-component";
 import { useWorkoutTimerStore } from "@/state/workout-timer-store";
 import { workoutTimerStatus } from "@/types/workout-timer";
 import useIntervalTimer from "@/hooks/use-interval-timer";
+import { useAudioPlayer } from "expo-audio";
 
 export default function Timer() {
   const {
@@ -27,17 +28,17 @@ export default function Timer() {
   };
 
   const playAudio = (audioPlayer: any) => {
-    // audioPlayer.seekTo(0);
-    // audioPlayer.play();
+    audioPlayer.seekTo(0);
+    audioPlayer.play();
   };
 
   const boxingBellSoundFx = require("@/assets/sound/boxing-bell.mp3");
   const clockBeepSoundFx = require("@/assets/sound/clock-beep.mp3");
   const refereeWhistleSoundFx = require("@/assets/sound/referee-whistle.mp3");
 
-  // const boxingBellPlayer = useAudioPlayer(boxingBellSoundFx);
-  // const clockBeepPlayer = useAudioPlayer(clockBeepSoundFx);
-  // const refereeWhistlePlayer = useAudioPlayer(refereeWhistleSoundFx);
+  const boxingBellPlayer = useAudioPlayer(boxingBellSoundFx);
+  const clockBeepPlayer = useAudioPlayer(clockBeepSoundFx);
+  const refereeWhistlePlayer = useAudioPlayer(refereeWhistleSoundFx);
 
   useIntervalTimer({
     intervalMs: 1000, // 1-second interval
@@ -47,12 +48,12 @@ export default function Timer() {
         currentTimerTimeUpdate(-1);
 
         if (currentInterval.item?.id === 2 && currentInterval.time - 1 == 0) {
-          // playAudio(boxingBellPlayer)
+          playAudio(boxingBellPlayer)
         } else if (
           currentInterval.item?.id === 1 ||
           currentInterval.item?.id === 3
         ) {
-          // playAudio(refereeWhistlePlayer)
+          playAudio(refereeWhistlePlayer)
         }
       } else if (
         currentInterval !== null &&
@@ -60,7 +61,7 @@ export default function Timer() {
         currentInterval.time <= 3
       ) {
         vibrate();
-        // playAudio(clockBeepPlayer);
+        playAudio(clockBeepPlayer);
       }
 
       globalTimerCountDown();
@@ -139,6 +140,7 @@ const timerStyles = StyleSheet.create({
     display: "flex",
     flexDirection: "column",
     width: "100%",
+    paddingVertical: 16,
     justifyContent: "center",
     alignItems: "center",
     gap: 0,
