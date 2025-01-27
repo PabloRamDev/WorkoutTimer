@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { ImageSource } from "expo-image";
 import { View, Text, StyleSheet, SafeAreaView, Vibration } from "react-native";
-import { AudioPlayer, useAudioPlayer } from 'expo-audio';
+// import { AudioPlayer, useAudioPlayer } from 'expo-audio';
 import BackButton from "@/components/timer/back-button";
 import IntervalListComponent from "@/components/timer/interval-list-component";
 import TimerActionButton from "@/components/timer/timer-action-button";
@@ -10,6 +10,7 @@ import TimerIntervalName from "@/components/timer/timer-interval-name";
 import TotalTimeComponent from "@/components/timer/total-time-component";
 import { useWorkoutTimerStore } from "@/state/workout-timer-store";
 import { workoutTimerStatus } from "@/types/workout-timer";
+import useIntervalTimer from "@/hooks/use-interval-timer";
 
 export default function Timer() {
   const {
@@ -17,56 +18,98 @@ export default function Timer() {
     updateCurrentInterval,
     setCurrentInterval,
     workRestIntervals,
+    currentTimerTimeUpdate,
+    globalTimerCountDown,
   } = useWorkoutTimerStore();
 
   const vibrate = () => {
-    Vibration.vibrate()
-  }
+    Vibration.vibrate();
+  };
 
-  const playAudio = (audioPlayer: AudioPlayer) => {
-    audioPlayer.seekTo(0);
-    audioPlayer.play();
-
-  }
+  const playAudio = (audioPlayer: any) => {
+    // audioPlayer.seekTo(0);
+    // audioPlayer.play();
+  };
 
   const boxingBellSoundFx = require("@/assets/sound/boxing-bell.mp3");
   const clockBeepSoundFx = require("@/assets/sound/clock-beep.mp3");
   const refereeWhistleSoundFx = require("@/assets/sound/referee-whistle.mp3");
 
-  const boxingBellPlayer = useAudioPlayer(boxingBellSoundFx);
-  const clockBeepPlayer = useAudioPlayer(clockBeepSoundFx);
-  const refereeWhistlePlayer = useAudioPlayer(refereeWhistleSoundFx);
+  // const boxingBellPlayer = useAudioPlayer(boxingBellSoundFx);
+  // const clockBeepPlayer = useAudioPlayer(clockBeepSoundFx);
+  // const refereeWhistlePlayer = useAudioPlayer(refereeWhistleSoundFx);
 
-  useEffect(() => {
-    if (currentInterval) {
-      if (currentInterval.time === 0) {
-        setCurrentInterval(
-          workRestIntervals[currentInterval.index + 1],
-          currentInterval.index + 1
-        );
-        if(currentInterval.item?.id === 2){
-          playAudio(boxingBellPlayer)
-        }else if (currentInterval.item?.id === 1 || currentInterval.item?.id === 3){
-          playAudio(refereeWhistlePlayer)
+  useIntervalTimer({
+    intervalMs: 1000, // 1-second interval
+    isActive: currentInterval?.status === workoutTimerStatus.RUNNING,
+    onTick: () => {
+      if (currentInterval && currentInterval.time !== undefined) {
+
+      currentTimerTimeUpdate(-1);
+
+        if (currentInterval.item?.id === 2) {
+          // playAudio(boxingBellPlayer)
+        } else if (
+          currentInterval.item?.id === 1 ||
+          currentInterval.item?.id === 3
+        ) {
+          // playAudio(refereeWhistlePlayer)
         }
-      }else if(currentInterval.time > 0 && currentInterval.time <= 3 ){
+      } else if (
+        currentInterval !== null &&
+        currentInterval.time > 0 &&
+        currentInterval.time <= 3
+      ) {
+ 
         vibrate();
-        playAudio(clockBeepPlayer);
+        // playAudio(clockBeepPlayer);
+        
       }
-      const interval = setInterval(() => {
-        updateCurrentInterval(
-          currentInterval ? currentInterval.time - 1 : 0,
-          workoutTimerStatus.RUNNING
-        );
-      }, 1000);
-      return () => clearInterval(interval);
-    }
-  }, [currentInterval]);
 
+
+      globalTimerCountDown();
+    },
+  });
+
+  // useEffect(() => {
+  //   if (currentInterval) {
+  //     if (currentInterval.time === 0) {
+  //       setCurrentInterval(
+  //         workRestIntervals[currentInterval.index + 1],
+  //         currentInterval.index + 1
+  //       );
+  //       if(currentInterval.item?.id === 2){
+  //         // playAudio(boxingBellPlayer)
+  //       }else if (currentInterval.item?.id === 1 || currentInterval.item?.id === 3){
+  //         // playAudio(refereeWhistlePlayer)
+  //       }
+  //     }else if(currentInterval.time > 0 && currentInterval.time <= 3 ){
+  //       vibrate();
+  //       // playAudio(clockBeepPlayer);
+  //     }
+  //     const interval = setInterval(() => {
+  //       updateCurrentInterval(
+  //         currentInterval ? currentInterval.time - 1 : 0,
+  //         workoutTimerStatus.RUNNING
+  //       );
+  //     }, 1000);
+  //     return () => clearInterval(interval);
+  //   }
+  // }, [currentInterval]);
 
   return (
-    <SafeAreaView style={[timerStyles.mainContainer,{backgroundColor: currentInterval?.backgroundColor}]}>
-      <View style={[timerStyles.mainContainer,{backgroundColor: currentInterval?.backgroundColor}]}>
+    <SafeAreaView
+      style={[
+        timerStyles.mainContainer,
+        { backgroundColor: currentInterval?.backgroundColor },
+      ]}
+    >
+      <View
+        style={[
+          timerStyles.mainContainer,
+          { backgroundColor: currentInterval?.backgroundColor },
+        ]}
+      >
         <BackButton href="" />
         <View style={timerStyles.timerContainer}>
           <TotalTimeComponent />
@@ -80,12 +123,12 @@ export default function Timer() {
             </>
           ) : null}
         </View>
-        <View style={timerStyles.listContainer} >
+        <View style={timerStyles.listContainer}>
           <IntervalListComponent />
         </View>
         <View style={timerStyles.mainButtonContainer}>
-      <TimerActionButton />
-      </View>
+          <TimerActionButton />
+        </View>
       </View>
     </SafeAreaView>
   );

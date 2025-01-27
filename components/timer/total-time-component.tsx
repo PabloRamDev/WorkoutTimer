@@ -6,14 +6,6 @@ import { workoutTimerStatus } from '@/types/workout-timer';
 export default function TotalTimeComponent() {
 
     const {globalTimer, currentInterval, globalTimerCountDown} = useWorkoutTimerStore();    
-      useEffect(() => {
-        if (currentInterval && currentInterval.status === workoutTimerStatus.RUNNING ) {
-          const interval = setInterval(() => {
-            globalTimerCountDown()
-          }, 1000);
-          return () => clearInterval(interval);
-        }
-      }, [currentInterval]);
 
   return (
     <View style={totalTimeStyles.container}>
