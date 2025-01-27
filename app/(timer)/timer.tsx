@@ -44,10 +44,9 @@ export default function Timer() {
     isActive: currentInterval?.status === workoutTimerStatus.RUNNING,
     onTick: () => {
       if (currentInterval && currentInterval.time !== undefined) {
+        currentTimerTimeUpdate(-1);
 
-      currentTimerTimeUpdate(-1);
-
-        if (currentInterval.item?.id === 2) {
+        if (currentInterval.item?.id === 2 && currentInterval.time - 1 == 0) {
           // playAudio(boxingBellPlayer)
         } else if (
           currentInterval.item?.id === 1 ||
@@ -60,12 +59,9 @@ export default function Timer() {
         currentInterval.time > 0 &&
         currentInterval.time <= 3
       ) {
- 
         vibrate();
         // playAudio(clockBeepPlayer);
-        
       }
-
 
       globalTimerCountDown();
     },
