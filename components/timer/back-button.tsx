@@ -22,10 +22,10 @@ const backButtonStyles = StyleSheet.create({
     mainContainer: {
         display: "flex",
         flexDirection: "row",
-        justifyContent: "center",
+        justifyContent: "flex-start",
         alignItems: "center",
+        alignSelf: "stretch",
         gap: 4,
-
     },
     text: {
         fontFamily: "Russo One",

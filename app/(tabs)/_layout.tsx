@@ -11,8 +11,7 @@ export default function TabLayout() {
             display: route.name === "index" || route.name === "timer" ? "none" : "flex"
         }
         })}>
-        <Tabs.Screen name='index' options={{href: null}}/>
-        {/* <Tabs.Screen name='timer' options={{href: null, headerShown: false}}/> */}
+        <Tabs.Screen name='index' options={{href: null, headerShown: false}}/>
 
     </Tabs>
   )

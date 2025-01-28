@@ -45,33 +45,35 @@ export default function Timer() {
     isActive: currentInterval?.status === workoutTimerStatus.RUNNING,
     onTick: () => {
       if (currentInterval && currentInterval.time !== undefined) {
-        currentTimerTimeUpdate(-1);
-
-        if (currentInterval.item?.id === 2 && currentInterval.time - 1 == 0) {
+  
+        if (currentInterval.item?.id === 2 && currentInterval.time - 1 === 0) {
           playAudio(boxingBellPlayer)
         } else if (
+          currentInterval.time - 1 === 0 && (
           currentInterval.item?.id === 1 ||
-          currentInterval.item?.id === 3
+          currentInterval.item?.id === 3)
         ) {
           playAudio(refereeWhistlePlayer)
         }
-      } else if (
-        currentInterval !== null &&
-        currentInterval.time > 0 &&
-        currentInterval.time <= 3
-      ) {
-        vibrate();
-        playAudio(clockBeepPlayer);
-      }
-
+        else if (
+          currentInterval.time > 0 &&
+          currentInterval.time <= 4 
+        ) {
+          vibrate();
+          playAudio(clockBeepPlayer);
+        
+        }
+  
+      } 
       globalTimerCountDown();
+      currentTimerTimeUpdate(-1);
     },
   });
 
   return (
     <SafeAreaView
       style={[
-        timerStyles.mainContainer,
+        timerStyles.safeArea,
         { backgroundColor: currentInterval?.backgroundColor },
       ]}
     >
@@ -81,8 +83,13 @@ export default function Timer() {
           // { backgroundColor: currentInterval?.backgroundColor },
         ]}
       >
-        <BackButton href="" />
+        <View style={{width: "100%", flexDirection: "column", alignItems: "flex-start"}}>
+                <BackButton href="" />
+    
+                </View>
+
         <View style={timerStyles.timerContainer}>
+
           <TotalTimeComponent />
           {currentInterval && currentInterval?.item !== null ? (
             <>
@@ -116,25 +123,35 @@ const timerStyles = StyleSheet.create({
     color: "#E6FD54",
     fontSize: 16,
   },
+  safeArea: {
+    flex: 1,
+    paddingTop: 32,
+    height: "100%",
+    flexDirection: "column",
+    flexWrap: "wrap"
+  },
   mainContainer: {
     flex: 1,
-    paddingHorizontal: 16,
     width: "100%",
+    flexDirection: "column",
+    paddingHorizontal: 16,
+    paddingVertical: 16,
     justifyContent: "flex-start",
     alignItems: "flex-start",
     gap: 8,
   },
   titleContainer: {
+    flex:1,
     justifyContent: "flex-start",
     alignItems: "flex-start",
   },
   listContainer: {
+    flex: 1,
     display: "flex",
     flexDirection: "column",
     width: "100%",
     justifyContent: "center",
     alignItems: "center",
-    flex: 1,
   },
   timerContainer: {
     display: "flex",
@@ -149,6 +166,5 @@ const timerStyles = StyleSheet.create({
     display: "flex",
     alignSelf: "center",
     width: "100%",
-    height: "auto",
   },
 });

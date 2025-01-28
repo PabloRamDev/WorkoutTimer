@@ -43,6 +43,7 @@ const indexStyles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: "#1D2126",
+    paddingVertical: 16,
   },
   mainContainer: {
     flex: 1,
@@ -52,14 +53,18 @@ const indexStyles = StyleSheet.create({
     gap: 16,
   },
   titleContainer: {
+    marginTop: 48,
+    display: "flex",
     justifyContent: "flex-start",
     alignItems: "flex-start",
+    width: "100%",
   },
   settingsContainer: {
     flex: 1,
     display: "flex",
     justifyContent: "flex-start",
     alignItems: "flex-start",
+    height: "70%",
     gap: 8,
   },
   mainButtonContainer: {
