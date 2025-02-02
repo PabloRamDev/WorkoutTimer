@@ -14,21 +14,22 @@ import { Duration } from "dayjs/plugin/duration";
 interface WorkoutTimerStore {
   currentInterval: currentInterval | null;
   workRestIntervals: workoutSettingsState[] | [];
-  globalTimer: Duration | null;
+  globalTimer: {
+    total: Duration | null;
+    timer: Duration;
+  };
   setCurrentInterval: (interval: workoutSettingsState, index: number) => void;
   setWorkRestIntervals: (intervals: workoutSettingsState[]) => void;
   updateCurrentInterval: (time: number, status: workoutTimerStatus) => void;
   setGlobalTimer: () => void;
   globalTimerCountDown: () => void;
-  currentTimerTimeUpdate: (
-    seconds: number,
-  ) => void;
+  currentTimerTimeUpdate: (seconds: number) => void;
 }
 
 export const useWorkoutTimerStore = create<WorkoutTimerStore>()((set) => ({
   currentInterval: null,
   workRestIntervals: [],
-  globalTimer: null,
+  globalTimer: { total: null, timer: dayjs.duration(0, "seconds") },
 
   setCurrentInterval: (interval, index) =>
     set((state) => ({
@@ -66,29 +67,44 @@ export const useWorkoutTimerStore = create<WorkoutTimerStore>()((set) => ({
             time: (state.currentInterval.time += seconds),
           },
         };
-      } else if (state.currentInterval && state.currentInterval.time + seconds < 1) {
+      } else if (
+        state.currentInterval &&
+        state.currentInterval.time + seconds < 1
+      ) {
         return {
           currentInterval: {
             index: state.currentInterval.index + 1,
             item: state.workRestIntervals[state.currentInterval.index + 1],
-            time: state.workRestIntervals[state.currentInterval.index + 1].value,
+            time: state.workRestIntervals[state.currentInterval.index + 1]
+              .value,
             status: workoutTimerStatus.RUNNING,
-            backgroundColor: state.workRestIntervals[state.currentInterval.index + 1].backgroundColor ?? workoutTimerBackground["REST"] ,
-          }
-        }
+            backgroundColor:
+              state.workRestIntervals[state.currentInterval.index + 1]
+                .backgroundColor ?? workoutTimerBackground["REST"],
+          },
+        };
       } else {
         return state;
       }
     }),
   setGlobalTimer: () =>
     set((state) => ({
-      globalTimer: dayjs.duration(
-        state.workRestIntervals.reduce((acc, cv) => acc + cv.value, 0),
-        "seconds"
-      ),
+      globalTimer: {
+        total: dayjs.duration(
+          state.workRestIntervals.reduce((acc, cv) => acc + cv.value, 0),
+          "seconds"
+        ),
+        timer: dayjs.duration(
+          state.workRestIntervals.reduce((acc, cv) => acc + cv.value, 0),
+          "seconds"
+        ),
+      },
     })),
   globalTimerCountDown: () =>
     set((state) => ({
-      globalTimer: state.globalTimer?.subtract(1, "second"),
+      globalTimer: {
+        total: state.globalTimer.total,
+        timer: state.globalTimer?.timer?.subtract(1, "second"),
+      },
     })),
 }));
