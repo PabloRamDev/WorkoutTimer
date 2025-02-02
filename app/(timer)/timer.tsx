@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useState } from "react";
 import { ImageSource } from "expo-image";
 import { View, Text, StyleSheet, SafeAreaView, Vibration } from "react-native";
 // import { AudioPlayer, useAudioPlayer } from 'expo-audio';
@@ -12,16 +12,17 @@ import { useWorkoutTimerStore } from "@/state/workout-timer-store";
 import { workoutTimerStatus } from "@/types/workout-timer";
 import useIntervalTimer from "@/hooks/use-interval-timer";
 import { useAudioPlayer } from "expo-audio";
+import dayjs from "dayjs";
 
 export default function Timer() {
   const {
     currentInterval,
-    updateCurrentInterval,
-    setCurrentInterval,
-    workRestIntervals,
     currentTimerTimeUpdate,
     globalTimerCountDown,
+    globalTimer
   } = useWorkoutTimerStore();
+
+  const [elapsedTime, setElapsedTime ] = useState<number>(0);
 
   const vibrate = () => {
     Vibration.vibrate();
@@ -42,7 +43,7 @@ export default function Timer() {
 
   useIntervalTimer({
     intervalMs: 1000, // 1-second interval
-    isActive: currentInterval?.status === workoutTimerStatus.RUNNING,
+    isActive: currentInterval?.status === workoutTimerStatus.RUNNING && currentInterval?.item?.id !== 7,
     onTick: () => {
       if (currentInterval && currentInterval.time !== undefined) {
   
@@ -67,6 +68,7 @@ export default function Timer() {
       } 
       globalTimerCountDown();
       currentTimerTimeUpdate(-1);
+      setElapsedTime(elapsedTime + 1);
     },
   });
 

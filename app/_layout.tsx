@@ -13,6 +13,8 @@ export default function RootLayout() {
     "Russo One": require("@/assets/fonts/RussoOne-Regular.ttf")
   })
 
+
+
   useEffect(() => {
     if( loaded || error) {
       SplashScreen.hideAsync();

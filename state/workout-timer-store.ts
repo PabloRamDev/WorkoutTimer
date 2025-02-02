@@ -8,14 +8,15 @@ import {
   workoutTimerBackground,
 } from "@/types/workout-timer";
 import { create } from "zustand";
-import dayjs from "dayjs";
+import dayjs from "@/lib/dayjs";
 import { Duration } from "dayjs/plugin/duration";
+import { workoutSettings } from "@/lib/workout-settings";
 
 interface WorkoutTimerStore {
   currentInterval: currentInterval | null;
   workRestIntervals: workoutSettingsState[] | [];
   globalTimer: {
-    total: Duration | null;
+    total: Duration;
     timer: Duration;
   };
   setCurrentInterval: (interval: workoutSettingsState, index: number) => void;
@@ -29,7 +30,7 @@ interface WorkoutTimerStore {
 export const useWorkoutTimerStore = create<WorkoutTimerStore>()((set) => ({
   currentInterval: null,
   workRestIntervals: [],
-  globalTimer: { total: null, timer: dayjs.duration(0, "seconds") },
+  globalTimer: { total: dayjs.duration(0, "seconds"), timer: dayjs.duration(0, "seconds") },
 
   setCurrentInterval: (interval, index) =>
     set((state) => ({
@@ -68,7 +69,7 @@ export const useWorkoutTimerStore = create<WorkoutTimerStore>()((set) => ({
           },
         };
       } else if (
-        state.currentInterval &&
+        state.currentInterval && state.currentInterval.item?.id !== 7 &&
         state.currentInterval.time + seconds < 1
       ) {
         return {
@@ -83,8 +84,17 @@ export const useWorkoutTimerStore = create<WorkoutTimerStore>()((set) => ({
                 .backgroundColor ?? workoutTimerBackground["REST"],
           },
         };
+      } else if (state.currentInterval?.item?.id === 7){
+        return {
+        currentInterval: {
+          ...state.currentInterval,
+          status: workoutTimerStatus.PAUSED,
+          time: 0,
+          backgroundColor:
+             workoutTimerBackground["DANGER"],
+        }}
       } else {
-        return state;
+        return state
       }
     }),
   setGlobalTimer: () =>

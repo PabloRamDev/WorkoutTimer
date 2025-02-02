@@ -10,7 +10,7 @@ export default function TotalTimeComponent() {
   return (
     <View style={totalTimeStyles.container}>
         <Text style={totalTimeStyles.text}>
-            {globalTimer?.format("mm:ss") } 
+            {globalTimer?.timer.format("mm:ss") } 
         </Text>
     </View>
   )

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useCallback } from "react";
+import { Duration } from "dayjs/plugin/duration";
+import { useEffect, useRef, useCallback, useState } from "react";
 
 interface UseIntervalTimerProps {
   intervalMs: number;

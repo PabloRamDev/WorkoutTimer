@@ -5,8 +5,9 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { workoutSettingValueEnum } from "@/types/settings-card";
 import { useWorkoutTimerStore } from "@/state/workout-timer-store";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
-import dayjs from "dayjs";
-import duration from "dayjs/plugin/duration";
+import dayjs from "@/lib/dayjs";
+import { workoutSettings } from "@/lib/workout-settings";
+
 
 type mainActionButtonProps = PropsWithChildren<{
   title: string;
@@ -17,7 +18,7 @@ export default function MainActionButton({
   title,
   icon,
 }: mainActionButtonProps) {
-  dayjs.extend(duration);
+
 
   const { settings } = useWorkoutSettingsStore();
   const { setCurrentInterval, setWorkRestIntervals, setGlobalTimer } = useWorkoutTimerStore();
@@ -62,7 +63,7 @@ export default function MainActionButton({
     }
 
     setCurrentInterval(preparation, 0)
-    setWorkRestIntervals(intervals)
+    setWorkRestIntervals([...intervals, workoutSettings[6]])
     setGlobalTimer()
 
   };
