@@ -63,7 +63,7 @@ export default function MainActionButton({
     }
 
     setCurrentInterval(preparation, 0)
-    setWorkRestIntervals([...intervals, workoutSettings[6]])
+    setWorkRestIntervals([...intervals.filter((item, index) => item.id !== 7 && index !== intervals.length - 1), workoutSettings[6]])
     setGlobalTimer()
 
   };

@@ -17,7 +17,8 @@ export default function IntervalListItem({
 
   return (
     <View style={[isActive && {backgroundColor: "rgba(255,255,255,0.3)"}, intervalItemStyles.container]}>
-      <Text style={intervalItemStyles.index}>{(index + 1).toString()}</Text>
+      {title !== "Finish" && <Text style={intervalItemStyles.index}>{(index + 1).toString()}</Text>}
+
       <Text style={intervalItemStyles.text}>{title}</Text>
     </View>
   );

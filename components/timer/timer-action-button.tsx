@@ -14,7 +14,7 @@ export default function TimerActionButton() {
         <View style={timerActionButtonStyles.titleSection}>
           <Text
             style={timerActionButtonStyles.titleText}
-          >{`${currentInterval ? currentInterval?.index + 1 : 0} / ${workRestIntervals.length - 1}`}</Text>
+          >{`${currentInterval && currentInterval?.item?.id !== 7 ? currentInterval?.index + 1 : currentInterval?.index} / ${workRestIntervals.length - 1}`}</Text>
         </View>
         <Pressable>
           <MaterialIcons name="skip-next" size={36} color="#fff"/>
