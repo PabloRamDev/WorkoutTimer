@@ -48,7 +48,11 @@
           ]
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      {
+        "enableFTS": true,
+        "useSQLCipher": true
+      }
     ],
     "experiments": {
       "typedRoutes": true
