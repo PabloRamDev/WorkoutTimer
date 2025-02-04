@@ -4,11 +4,22 @@ import { StyleSheet } from "react-native";
 import { router } from "expo-router";
 import SettingsCardList from "@/components/settings-card-list";
 import MainActionButton from "@/components/main-action-button";
+import { useSQLiteContext } from "expo-sqlite";
+import { drizzle, useLiveQuery } from "drizzle-orm/expo-sqlite";
+import * as schema from "@/db/schema";
+import { eq } from "drizzle-orm";
 
 
 
 
 export default function Index() {
+
+      const db = useSQLiteContext();
+      const drizzleDb = drizzle(db, { schema});
+    
+      const { data } = useLiveQuery(drizzleDb.select().from(schema.settings))
+    
+    console.log(data)
 
 
   return (

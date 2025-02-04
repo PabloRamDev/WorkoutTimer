@@ -1,12 +1,13 @@
 import React from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import SettingsCard from "./settings-card";
-import { ImageSource } from "expo-image";
 import { workoutSettingsDataType } from "@/types/settings-card";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 
 
 export default function SettingsCardList() {
+
+
 
   const { settings } = useWorkoutSettingsStore();
   return (

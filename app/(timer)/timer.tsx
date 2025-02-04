@@ -13,6 +13,10 @@ import { workoutTimerStatus } from "@/types/workout-timer";
 import useIntervalTimer from "@/hooks/use-interval-timer";
 import { useAudioPlayer } from "expo-audio";
 import dayjs from "dayjs";
+import { useSQLiteContext } from "expo-sqlite";
+import { drizzle, useLiveQuery } from "drizzle-orm/expo-sqlite";
+import * as schema from "@/db/schema";
+import { eq } from "drizzle-orm";
 
 export default function Timer() {
   const {
@@ -21,6 +25,12 @@ export default function Timer() {
     globalTimerCountDown,
     globalTimer
   } = useWorkoutTimerStore();
+    const db = useSQLiteContext();
+    const drizzleDb = drizzle(db, { schema});
+  
+    const { data } = useLiveQuery(drizzleDb.select().from(schema.workoutValues).leftJoin(schema.settings, eq(schema.workoutValues.settingsId, schema.settings.id)))
+  
+  console.log(data)
 
   const [elapsedTime, setElapsedTime ] = useState<number>(0);
 
