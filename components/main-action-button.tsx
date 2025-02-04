@@ -1,4 +1,4 @@
-import React, { PropsWithChildren } from "react";
+import React, { PropsWithChildren, useMemo } from "react";
 import { Pressable, StyleSheet, View, Text } from "react-native";
 import { Link, router } from "expo-router";
 import { MaterialIcons } from "@expo/vector-icons";
@@ -23,12 +23,13 @@ export default function MainActionButton({
   const { settings } = useWorkoutSettingsStore();
   const { setCurrentInterval, setWorkRestIntervals, setGlobalTimer } = useWorkoutTimerStore();
 
-  const timeBasedSettings = settings.filter(
-    (setting) =>
-      setting.valueType === workoutSettingValueEnum.TIME &&
-      setting.id !== 1 &&
-      setting.id !== 6
-  );
+  const timeBasedSettings = useMemo(() => 
+    settings.filter(
+      (setting) =>
+        setting.valueType === workoutSettingValueEnum.TIME &&
+        setting.id !== 1 &&
+        setting.id !== 6
+    ), [settings]);
 
   const preparation = settings[0];
 
@@ -36,19 +37,15 @@ export default function MainActionButton({
   const sets = settings[4];
   const restBetweenSets = settings[5];
 
-  const getTotalTime = () => {
-    const totalSeconds = timeBasedSettings.reduce(
-      (acc, cv) => acc + cv.value,
-      0
-    );
+  const totalTime = useMemo(() => {
+    const totalSeconds = timeBasedSettings.reduce((acc, cv) => acc + cv.value, 0);
     if (cycles && sets) {
       return dayjs
         .duration(totalSeconds * cycles?.value * sets?.value, "seconds")
         .format("mm:ss");
     }
-
     return dayjs.duration(totalSeconds, "seconds").format("mm:ss");
-  };
+  }, [timeBasedSettings, cycles, sets]);
 
   const mainButtonCallback = () => {
     const intervals = [preparation];
@@ -81,7 +78,7 @@ export default function MainActionButton({
         </View>
         <Text
           style={mainActionButtonStyles.subtitleText}
-        >{`${getTotalTime()} • ${
+        >{`${totalTime} • ${
           cycles && sets ? cycles?.value * sets?.value : ""
         } intervals ${sets?.value !== 1 ? `• ${sets?.value} sets` : ""}`}</Text>
       </View>

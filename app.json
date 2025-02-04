@@ -41,11 +41,14 @@
       ],
       "expo-audio",
       [
-      "expo-font",
-      {
-        "fonts": ["./assets/fonts/RussoOne-Regular.ttf"]
-      }
-    ]
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/RussoOne-Regular.ttf"
+          ]
+        }
+      ],
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true
