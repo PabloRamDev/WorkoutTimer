@@ -24,17 +24,34 @@ export default function RootLayout() {
   const expoDb = openDatabaseSync(DATABASE_NAME);
   const db = drizzle(expoDb, {schema});
   const { success, error} = useMigrations(db, migrations);
-  useDrizzleStudio(db);
+
 
 
   useEffect(() => {
     if( loaded || err ) {
       SplashScreen.hideAsync();
     }
+    const result = async () => {
+      // const res = await db.query.workoutValues.findMany({
+      //   with: {
+      //     settings: true
+      //   }
+      // });
+
+      const res = await db.select().from(schema.workoutValues)
+      console.log(res)
+      return res
+    }
+
+
+    if(success){
+      result()
+    }else{
+      console.log(error)
+    }
     },[loaded, err])
 
-    if( success)
-    {
+
       return (
         <Suspense fallback={<ActivityIndicator size="large" />}>
           <SQLiteProvider
@@ -49,7 +66,6 @@ export default function RootLayout() {
       </SQLiteProvider>
       </Suspense>
     )
-    }
 
 
 }

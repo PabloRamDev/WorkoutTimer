@@ -6,7 +6,7 @@ import m0001 from './0001_seed-settings.sql';
     journal,
     migrations: {
       m0000,
-m0001
+m0001,
     }
   }
   

@@ -28,6 +28,6 @@ export const workoutValues = sqliteTable("workoutValues", {
 })
 
 // Export Interfaces in your app
-export type Settings = typeof settings.$inferSelect;
-export type Workout = typeof workouts.$inferSelect;
+export type settings = typeof settings.$inferSelect;
+export type workout = typeof workouts.$inferSelect;
 export type workoutValues = typeof workoutValues.$inferSelect;
