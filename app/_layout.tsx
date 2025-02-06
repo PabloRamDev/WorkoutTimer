@@ -25,6 +25,8 @@ export default function RootLayout() {
   const db = drizzle(expoDb, {schema});
   const { success, error} = useMigrations(db, migrations);
 
+  useDrizzleStudio(expoDb);
+
 
 
   useEffect(() => {
@@ -38,7 +40,7 @@ export default function RootLayout() {
       //   }
       // });
 
-      const res = await db.select().from(schema.workoutValues)
+      const res = await db.select().from(schema.workouts)
       console.log(res)
       return res
     }

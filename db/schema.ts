@@ -24,8 +24,7 @@ export const workoutValues = sqliteTable("workoutValues", {
     settingsId: integer("setting_id").notNull()
     .references(() => settings.id),
     value: integer("value").notNull()
-    
-})
+});
 
 // Export Interfaces in your app
 export type settings = typeof settings.$inferSelect;
