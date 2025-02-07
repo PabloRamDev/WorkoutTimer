@@ -16,11 +16,11 @@ export default function Index() {
 
       const db = useSQLiteContext();
       const drizzleDb = drizzle(db, { schema});
-    
-      // const { data } = useLiveQuery(drizzleDb.select().from(schema.settings))
+      
+      const { data } = useLiveQuery(drizzleDb.select().from(schema.workoutValues).leftJoin(schema.settings, eq(schema.settings.id, schema.workoutValues.settingsId)));
 
 
-      // console.log(data)
+      console.log(data)
     
 
 

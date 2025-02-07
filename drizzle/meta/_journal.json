@@ -15,6 +15,20 @@
       "when": 1738863855810,
       "tag": "0001_seed-workouts",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1738966352900,
+      "tag": "0002_seed-workoutValues",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1738966400259,
+      "tag": "0003_seed-workoutSettings",
+      "breakpoints": true
     }
   ]
 }
