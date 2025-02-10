@@ -15,7 +15,7 @@ import SaveWorkoutButton from "@/components/save-workout-button";
 export default function Index() {
   const db = useSQLiteContext();
   const drizzleDb = drizzle(db, { schema });
-  const { setSettings, isUpdated } = useWorkoutSettingsStore();
+  const { setSettings, isUpdated, setIsUpdated } = useWorkoutSettingsStore();
 
   useEffect(() => {
     const getData = async () => {
@@ -38,6 +38,11 @@ export default function Index() {
           const newValue = data.find(
             (values) => values.workoutValues.settingsId === item.id
           );
+          const isNotDefault = data.some(values => values.workoutValues.settingsId === item.id && values.workoutValues.value !== item.value)
+
+          if(isNotDefault){
+            setIsUpdated(isNotDefault)
+          }
           return {
             ...item,
             value: newValue?.workoutValues.value,

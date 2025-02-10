@@ -7,7 +7,8 @@ interface WorkoutSettingsStore {
   settings: workoutSettingsState[];
   currentWorkoutId: number;
   setCurrentWokroutId: (id:number) => void;
-  isUpdated: boolean; 
+  isUpdated: boolean;
+  setIsUpdated: (value: boolean) => void; 
   setSettings: (newSettings: workoutSettingsState[]) => void;
   updateSettings: (id: number, updatedItem: workoutSettingsState) => void;
 }
@@ -19,6 +20,7 @@ export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => (
     currentWorkoutId: id,
   })),
   isUpdated: false,
+  setIsUpdated: (value) => set((state) => ({isUpdated: value})),
   setSettings: (newSettings) => 
     set((state) => ({
       settings: newSettings
