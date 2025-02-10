@@ -7,6 +7,9 @@ import { useWorkoutTimerStore } from "@/state/workout-timer-store";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 import dayjs from "@/lib/dayjs";
 import { workoutSettings } from "@/lib/workout-settings";
+import { useSQLiteContext } from "expo-sqlite";
+import { drizzle } from "drizzle-orm/expo-sqlite";
+import * as schema from "@/db/schema"
 
 
 type mainActionButtonProps = PropsWithChildren<{
@@ -19,9 +22,11 @@ export default function MainActionButton({
   icon,
 }: mainActionButtonProps) {
 
-
-  const { settings } = useWorkoutSettingsStore();
+  
+  const { settings, isUpdated } = useWorkoutSettingsStore();
   const { setCurrentInterval, setWorkRestIntervals, setGlobalTimer } = useWorkoutTimerStore();
+  const db = useSQLiteContext();
+  const drizzleDb = drizzle(db, { schema });
 
   const timeBasedSettings = useMemo(() => 
     settings.filter(
@@ -69,7 +74,8 @@ export default function MainActionButton({
     <Link href={"/timer"} asChild>
     <Pressable
       onPress={mainButtonCallback}
-      style={mainActionButtonStyles.container}
+      style={
+        mainActionButtonStyles.container}
     >
       <View style={mainActionButtonStyles.textContainer}>
         <View style={mainActionButtonStyles.titleSection}>
@@ -89,8 +95,9 @@ export default function MainActionButton({
 
 const mainActionButtonStyles = StyleSheet.create({
   container: {
+    flex: 4,
     height: 82,
-    borderRadius: 9999,
+    borderRadius: 16,
     padding: 16,
     alignItems: "center",
     justifyContent: "center",

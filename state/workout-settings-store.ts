@@ -5,12 +5,20 @@ import { create } from "zustand";
 
 interface WorkoutSettingsStore {
   settings: workoutSettingsState[];
+  currentWorkoutId: number;
+  setCurrentWokroutId: (id:number) => void;
+  isUpdated: boolean; 
   setSettings: (newSettings: workoutSettingsState[]) => void;
   updateSettings: (id: number, updatedItem: workoutSettingsState) => void;
 }
 
 export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => ({
   settings: workoutSettings.filter(item => item.id !== 7),
+  currentWorkoutId: 1,
+  setCurrentWokroutId: (id) => set((state) => ({
+    currentWorkoutId: id,
+  })),
+  isUpdated: false,
   setSettings: (newSettings) => 
     set((state) => ({
       settings: newSettings
@@ -20,5 +28,6 @@ export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => (
       settings: state.settings.map((item) =>
         item.id === id ? updatedItem : item
       ),
+      isUpdated: true
     })),
 }));

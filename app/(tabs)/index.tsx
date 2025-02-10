@@ -1,43 +1,69 @@
-
 import { Text, View, SafeAreaView } from "react-native";
 import { StyleSheet } from "react-native";
-import { router } from "expo-router";
 import SettingsCardList from "@/components/settings-card-list";
 import MainActionButton from "@/components/main-action-button";
 import { useSQLiteContext } from "expo-sqlite";
 import { drizzle, useLiveQuery } from "drizzle-orm/expo-sqlite";
 import * as schema from "@/db/schema";
 import { eq } from "drizzle-orm";
-
-
-
+import { workoutSettings } from "@/lib/workout-settings";
+import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
+import { workoutSettingsState } from "@/types/settings-card";
+import { useEffect } from "react";
+import SaveWorkoutButton from "@/components/save-workout-button";
 
 export default function Index() {
+  const db = useSQLiteContext();
+  const drizzleDb = drizzle(db, { schema });
+  const { setSettings, isUpdated } = useWorkoutSettingsStore();
 
-      const db = useSQLiteContext();
-      const drizzleDb = drizzle(db, { schema});
-      
-      const { data } = useLiveQuery(drizzleDb.select().from(schema.workoutValues).leftJoin(schema.settings, eq(schema.settings.id, schema.workoutValues.settingsId)));
+  useEffect(() => {
+    const getData = async () => {
+      const result = await drizzleDb
+        .select()
+        .from(schema.workoutValues)
+        .where(eq(schema.workoutValues.workoutId, 1))
+        .leftJoin(
+          schema.settings,
+          eq(schema.settings.id, schema.workoutValues.settingsId)
+        );
+      return result;
+    };
 
+    const getWorkoutValues = async () => {
+      const data = await getData();
 
-      console.log(data)
-    
+      const newWorkoutSettings = workoutSettings.map((item) => {
+        if (data) {
+          const newValue = data.find(
+            (values) => values.workoutValues.settingsId === item.id
+          );
+          return {
+            ...item,
+            value: newValue?.workoutValues.value,
+          };
+        }
+      });
+      setSettings(newWorkoutSettings.filter(setting => setting?.id !== 7) as workoutSettingsState[]);
+    };
 
-
+    getWorkoutValues();
+  }, []);
 
   return (
     <SafeAreaView style={indexStyles.safeArea}>
       <View style={indexStyles.mainContainer}>
-      <View style={indexStyles.titleContainer}>
-        <Text style={indexStyles.title}>The Workout Timer</Text>
-        <Text style={indexStyles.subtitle}> Set up your workout</Text>
-      </View>
-      <View style={indexStyles.settingsContainer}>
-        <SettingsCardList />
-      </View>
-      <View style={indexStyles.mainButtonContainer}>
-    <MainActionButton title="start" icon="bolt"/>
-      </View>
+        <View style={indexStyles.titleContainer}>
+          <Text style={indexStyles.title}>The Workout Timer</Text>
+          <Text style={indexStyles.subtitle}> Set up your workout</Text>
+        </View>
+        <View style={indexStyles.settingsContainer}>
+          <SettingsCardList />
+        </View>
+        <View style={indexStyles.mainButtonContainer}>
+          {isUpdated && <SaveWorkoutButton />}
+          <MainActionButton title="start" icon="bolt" />
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -82,10 +108,12 @@ const indexStyles = StyleSheet.create({
     gap: 8,
   },
   mainButtonContainer: {
+    flexDirection: "row",
     display: "flex",
     alignSelf: "flex-end",
     marginStart: "100%",
     width: "100%",
     height: "auto",
-  }
+    gap: 8
+  },
 });

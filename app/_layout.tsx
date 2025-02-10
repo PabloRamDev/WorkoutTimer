@@ -33,21 +33,8 @@ export default function RootLayout() {
     if( loaded || err ) {
       SplashScreen.hideAsync();
     }
-    const result = async () => {
-      // const res = await db.query.workoutValues.findMany({
-      //   with: {
-      //     settings: true
-      //   }
-      // });
-
-      const res = await db.select().from(schema.workouts)
-      console.log(res)
-      return res
-    }
-
-
     if(success){
-      result()
+      console.log(success)
     }else{
       console.log(error)
     }
