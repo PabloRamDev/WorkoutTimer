@@ -10,7 +10,8 @@ import { workoutSettings } from "@/lib/workout-settings";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 import { workoutSettingsState } from "@/types/settings-card";
 import { useEffect } from "react";
-import SaveWorkoutButton from "@/components/save-workout-button";
+import RestoreWorkoutButton from "@/components/restore-workout-button";
+import IconPressable from "@/components/icon-pressable";
 
 export default function Index() {
   const db = useSQLiteContext();
@@ -38,10 +39,14 @@ export default function Index() {
           const newValue = data.find(
             (values) => values.workoutValues.settingsId === item.id
           );
-          const isNotDefault = data.some(values => values.workoutValues.settingsId === item.id && values.workoutValues.value !== item.value)
+          const isNotDefault = data.some(
+            (values) =>
+              values.workoutValues.settingsId === item.id &&
+              values.workoutValues.value !== item.value
+          );
 
-          if(isNotDefault){
-            setIsUpdated(isNotDefault)
+          if (isNotDefault) {
+            setIsUpdated(isNotDefault);
           }
           return {
             ...item,
@@ -49,7 +54,11 @@ export default function Index() {
           };
         }
       });
-      setSettings(newWorkoutSettings.filter(setting => setting?.id !== 7) as workoutSettingsState[]);
+      setSettings(
+        newWorkoutSettings.filter(
+          (setting) => setting?.id !== 7
+        ) as workoutSettingsState[]
+      );
     };
 
     getWorkoutValues();
@@ -58,15 +67,24 @@ export default function Index() {
   return (
     <SafeAreaView style={indexStyles.safeArea}>
       <View style={indexStyles.mainContainer}>
-        <View style={indexStyles.titleContainer}>
-          <Text style={indexStyles.title}>The Workout Timer</Text>
-          <Text style={indexStyles.subtitle}> Set up your workout</Text>
+        <View style={{ flexDirection: "row", justifyContent: "flex-start", alignItems: "flex-start", width: "100%", marginTop: 48 }}>
+          <View style={indexStyles.titleContainer}>
+            <Text style={indexStyles.title}>The Workout Timer</Text>
+            <Text style={indexStyles.subtitle}> Set up your workout</Text>
+            
+           
+          </View>
+          <View style={{ flexDirection: "row", gap: 8, width: "auto" }}>
+              <IconPressable icon="add-circle-outline" onPress={() => console.log("add")} size={28} />
+              <IconPressable icon="library-books" onPress={() => console.log("add")} size={28} />
+              {/* <IconPressable icon="history" onPress={() => console.log("add")} size={24} /> */}
+            </View>
         </View>
         <View style={indexStyles.settingsContainer}>
           <SettingsCardList />
         </View>
         <View style={indexStyles.mainButtonContainer}>
-          {isUpdated && <SaveWorkoutButton />}
+          {isUpdated && <RestoreWorkoutButton />}
           <MainActionButton title="start" icon="bolt" />
         </View>
       </View>
@@ -78,7 +96,8 @@ const indexStyles = StyleSheet.create({
   title: {
     fontFamily: "Russo One",
     color: "#fff",
-    fontSize: 32,
+    fontSize: 24,
+    textTransform: "uppercase",
   },
   subtitle: {
     fontFamily: "Russo One",
@@ -98,18 +117,17 @@ const indexStyles = StyleSheet.create({
     gap: 16,
   },
   titleContainer: {
-    marginTop: 48,
     display: "flex",
     justifyContent: "flex-start",
     alignItems: "flex-start",
     width: "100%",
+    flex: 1,
   },
   settingsContainer: {
     flex: 1,
     display: "flex",
     justifyContent: "flex-start",
     alignItems: "flex-start",
-    height: "70%",
     gap: 8,
   },
   mainButtonContainer: {
@@ -119,6 +137,6 @@ const indexStyles = StyleSheet.create({
     marginStart: "100%",
     width: "100%",
     height: "auto",
-    gap: 8
+    gap: 8,
   },
 });

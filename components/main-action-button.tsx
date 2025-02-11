@@ -125,7 +125,7 @@ export default function MainActionButton({
 
 const mainActionButtonStyles = StyleSheet.create({
   container: {
-    flex: 4,
+    flex: 1,
     height: 82,
     borderRadius: 16,
     padding: 16,

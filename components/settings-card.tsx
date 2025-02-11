@@ -32,6 +32,7 @@ const settingsCardStyle = StyleSheet.create({
         backgroundColor: "#2B3035",
         gap: "auto",
         height: "auto",
+        maxHeight: 95
     },
     textSection: {
         width: "60%",
