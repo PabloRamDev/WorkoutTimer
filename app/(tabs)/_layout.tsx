@@ -8,10 +8,11 @@ export default function TabLayout() {
         {
         backgroundColor: route.name === "timer" ? "#E6FD54" : "#1D2126"},
         tabBarStyle: {
-            display: route.name === "index" || route.name === "timer" ? "none" : "flex"
+            display: "none"
         }
         })}>
         <Tabs.Screen name='index' options={{href: null, headerShown: false}}/>
+
 
     </Tabs>
   )

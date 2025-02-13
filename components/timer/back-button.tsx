@@ -4,16 +4,18 @@ import { router } from 'expo-router'
 import { MaterialIcons } from '@expo/vector-icons'
 
 type backButtonProps = {
-    href: string
+    color?: string
+    text?: boolean
 }
-export default function BackButton({href} : backButtonProps) {
+export default function BackButton({color, text}: backButtonProps) {
   return (
 
         <Pressable style={backButtonStyles.mainContainer} onPress={() => router.back() }>
-            <MaterialIcons name='arrow-back' size={24} color="#1D2126"/>
-            <Text style={backButtonStyles.text}>
+            <MaterialIcons name='arrow-back' size={24} color={color ?? "#1D2126"}/>
+            {         text &&<Text style={[backButtonStyles.text, {color: color}]}>
                 Back
-            </Text>
+            </Text>}
+   
         </Pressable>
   )
 }

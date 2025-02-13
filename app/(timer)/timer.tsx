@@ -96,7 +96,7 @@ export default function Timer() {
         ]}
       >
         <View style={{width: "100%", flexDirection: "column", alignItems: "flex-start"}}>
-                <BackButton href="" />
+                <BackButton text={true} />
     
                 </View>
 

@@ -48,8 +48,9 @@ export default function RootLayout() {
           options={{enableChangeListener: true}}
           useSuspense>
       <Stack>
-        <Stack.Screen name="(tabs)" options={{headerShown: false}} />
+        <Stack.Screen name="(tabs)" options={{headerShown: false, animation: "default"}} />
         <Stack.Screen name="(timer)" options={{headerShown: false}} />
+        <Stack.Screen name="(add-workout)" options={{headerShown: false}} />
         </Stack>
       <StatusBar style="light" />
       </SQLiteProvider>

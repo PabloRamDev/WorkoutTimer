@@ -12,11 +12,13 @@ import { workoutSettingsState } from "@/types/settings-card";
 import { useEffect } from "react";
 import RestoreWorkoutButton from "@/components/restore-workout-button";
 import IconPressable from "@/components/icon-pressable";
+import { Link, useRouter } from "expo-router";
 
 export default function Index() {
   const db = useSQLiteContext();
   const drizzleDb = drizzle(db, { schema });
   const { setSettings, isUpdated, setIsUpdated } = useWorkoutSettingsStore();
+  const router = useRouter()
 
   useEffect(() => {
     const getData = async () => {
@@ -75,7 +77,9 @@ export default function Index() {
            
           </View>
           <View style={{ flexDirection: "row", gap: 8, width: "auto" }}>
-              <IconPressable icon="add-circle-outline" onPress={() => console.log("add")} size={28} />
+     
+              <IconPressable icon="add-circle-outline" onPress={() => router.push("/(add-workout)/add-workout")} size={28} />
+ 
               <IconPressable icon="library-books" onPress={() => console.log("add")} size={28} />
               {/* <IconPressable icon="history" onPress={() => console.log("add")} size={24} /> */}
             </View>
