@@ -1,18 +1,31 @@
 import { Text, View, SafeAreaView, TextInput } from "react-native";
 import { StyleSheet } from "react-native";
-import SettingsCardList from "@/components/settings-card-list";
-import MainActionButton from "@/components/main-action-button";
+import SettingsCardList from "@/components/index/settings-card-list";
+import MainActionButton from "@/components/index/main-action-button";
 import { useSQLiteContext } from "expo-sqlite";
 import { drizzle } from "drizzle-orm/expo-sqlite";
 import * as schema from "@/db/schema";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
-import RestoreWorkoutButton from "@/components/restore-workout-button";
 import BackButton from "@/components/timer/back-button";
+import AddWorkoutButton from "@/components/add-workout/add-workout-button";
+import WorkoutSaveModal from "@/components/add-workout/workout-save-modal";
+import { useState } from "react";
+import { workoutSettings } from "@/lib/workout-settings";
 
 export default function AddWorkout() {
   const db = useSQLiteContext();
   const drizzleDb = drizzle(db, { schema });
   const { setSettings, isUpdated, setIsUpdated } = useWorkoutSettingsStore();
+  const [isVisible, setIsVisible] = useState<boolean>(false)
+
+  const handleClose = () => {
+    setIsVisible(false);
+  }
+
+  const alertCallback = () => {
+        setSettings(workoutSettings.filter(value => value.id !== 7));
+        setIsUpdated(false);
+  }
 
   return (
     <SafeAreaView style={indexStyles.safeArea}>
@@ -27,7 +40,7 @@ export default function AddWorkout() {
             gap: 10,
           }}
         >
-          <BackButton color="#E6FD54" />
+          <BackButton color="#E6FD54" alert={{title: "Exit without saving", message: "Are you sure leaving without saving?", ok: {text: "Ok", callback: alertCallback}, cancel: {text: "Cancel"}}}/>
           <View style={indexStyles.titleContainer}>
             <Text style={indexStyles.title}>New Workout</Text>
             {/* <Text style={indexStyles.subtitle}> Set up your workout</Text> */}
@@ -50,10 +63,10 @@ export default function AddWorkout() {
           <SettingsCardList />
         </View>
         <View style={indexStyles.mainButtonContainer}>
-          {isUpdated && <RestoreWorkoutButton />}
-          <MainActionButton title="start" icon="bolt" />
+          <AddWorkoutButton title="save" callback={() => setIsVisible(true)}/>
         </View>
       </View>
+      <WorkoutSaveModal isVisible={isVisible} onClose={handleClose} title="Confirm" />
     </SafeAreaView>
   );
 }

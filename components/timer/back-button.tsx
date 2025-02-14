@@ -1,16 +1,42 @@
 import React from 'react'
-import { Pressable, View, Text, StyleSheet } from 'react-native'
+import { Pressable, View, Text, StyleSheet, Alert } from 'react-native'
 import { router } from 'expo-router'
 import { MaterialIcons } from '@expo/vector-icons'
 
+type alertProps = {
+    title: string,
+    message: string,
+    cancel: {
+        text: string,
+    },
+    ok: {
+        text: string,
+        callback: () => void,
+    }
+}
 type backButtonProps = {
     color?: string
-    text?: boolean
+    text?: boolean,
+    alert?: alertProps
 }
-export default function BackButton({color, text}: backButtonProps) {
+export default function BackButton({color, text, alert}: backButtonProps) {
+
+    
+    const createAlert = (props: alertProps) => {
+        Alert.alert(props.title, props.message, [
+            {
+              text: props.cancel.text,
+              onPress: () => console.log("hola"),
+              style: 'cancel',
+            },
+            {text: props.ok.text, onPress: () => (
+                props.ok.callback(),
+                router.back())},]
+    )}
+
   return (
 
-        <Pressable style={backButtonStyles.mainContainer} onPress={() => router.back() }>
+        <Pressable style={backButtonStyles.mainContainer} onPress={alert ? () => createAlert(alert) : () => router.back() }>
             <MaterialIcons name='arrow-back' size={24} color={color ?? "#1D2126"}/>
             {         text &&<Text style={[backButtonStyles.text, {color: color}]}>
                 Back

@@ -1,52 +1,33 @@
 import React, { PropsWithChildren, useMemo } from "react";
 import { Pressable, StyleSheet, View, Text } from "react-native";
-import { Link, router } from "expo-router";
 import { MaterialIcons } from "@expo/vector-icons";
 import {
-  workoutSettingsState,
   workoutSettingValueEnum,
 } from "@/types/settings-card";
 import { useWorkoutTimerStore } from "@/state/workout-timer-store";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 import dayjs from "@/lib/dayjs";
-import { workoutSettings } from "@/lib/workout-settings";
 import { useSQLiteContext } from "expo-sqlite";
 import { drizzle } from "drizzle-orm/expo-sqlite";
 import * as schema from "@/db/schema";
-import { and, eq } from "drizzle-orm";
+
 
 type mainActionButtonProps = PropsWithChildren<{
   title: string;
-  icon: keyof typeof MaterialIcons.glyphMap;
+  icon?: keyof typeof MaterialIcons.glyphMap;
+  callback: () => void;
 }>;
 
 export default function AddWorkoutButton({
   title,
   icon,
+  callback
 }: mainActionButtonProps) {
   const { settings, isUpdated, currentWorkoutId } = useWorkoutSettingsStore();
   const { setCurrentInterval, setWorkRestIntervals, setGlobalTimer } =
     useWorkoutTimerStore();
   const db = useSQLiteContext();
   const drizzleDb = drizzle(db, { schema });
-
-  const updateDefaultWorkoutValues = async (
-    settings: workoutSettingsState[],
-    workoutId: number
-  ) => {
-    for (const setting of settings) {
-      await drizzleDb
-        .update(schema.workoutValues)
-        .set({ value: setting.value })
-        .where(
-          and(
-            eq(schema.workoutValues.workoutId, workoutId),
-            eq(schema.workoutValues.settingsId, setting.id)
-          )
-        );
-
-    }
-  };
 
   const timeBasedSettings = useMemo(
     () =>
@@ -78,38 +59,17 @@ export default function AddWorkoutButton({
     return dayjs.duration(totalSeconds, "seconds").format("mm:ss");
   }, [timeBasedSettings, cycles, sets]);
 
-  const mainButtonCallback = async () => {
-    const intervals = [preparation];
-
-    for (let i = 0; i < sets.value; i++) {
-      for (let j = 0; j < cycles.value; j++) {
-        intervals.push(...timeBasedSettings);
-      }
-      if (sets.value > 1) {
-        intervals.push(restBetweenSets);
-      }
-    }
-
-    await updateDefaultWorkoutValues(settings, currentWorkoutId);
-    setCurrentInterval(preparation, 0);
-    setWorkRestIntervals([
-      ...intervals.filter(
-        (item, index) => item.id !== 7 && index !== intervals.length - 1
-      ),
-      workoutSettings[6],
-    ]);
-    setGlobalTimer();
-  };
-
+  
   return (
       <Pressable
-        onPress={mainButtonCallback}
+        onPress={callback}
         style={mainActionButtonStyles.container}
       >
         <View style={mainActionButtonStyles.textContainer}>
           <View style={mainActionButtonStyles.titleSection}>
             <Text style={mainActionButtonStyles.titleText}>{title}</Text>
-            <MaterialIcons name={icon} size={24} color="#1D2126" />
+            {icon && <MaterialIcons name={icon} size={24} color="#1D2126" />}
+    
           </View>
           <Text style={mainActionButtonStyles.subtitleText}>{`${totalTime} • ${
             cycles && sets ? cycles?.value * sets?.value : ""

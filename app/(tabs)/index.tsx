@@ -1,7 +1,7 @@
 import { Text, View, SafeAreaView } from "react-native";
 import { StyleSheet } from "react-native";
-import SettingsCardList from "@/components/settings-card-list";
-import MainActionButton from "@/components/main-action-button";
+import SettingsCardList from "@/components/index/settings-card-list";
+import MainActionButton from "@/components/index/main-action-button";
 import { useSQLiteContext } from "expo-sqlite";
 import { drizzle, useLiveQuery } from "drizzle-orm/expo-sqlite";
 import * as schema from "@/db/schema";
@@ -10,8 +10,8 @@ import { workoutSettings } from "@/lib/workout-settings";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 import { workoutSettingsState } from "@/types/settings-card";
 import { useEffect } from "react";
-import RestoreWorkoutButton from "@/components/restore-workout-button";
-import IconPressable from "@/components/icon-pressable";
+import RestoreWorkoutButton from "@/components/index/restore-workout-button";
+import IconPressable from "@/components/index/icon-pressable";
 import { Link, useRouter } from "expo-router";
 
 export default function Index() {
