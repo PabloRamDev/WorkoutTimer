@@ -11,11 +11,11 @@ import AddWorkoutButton from "@/components/add-workout/add-workout-button";
 import WorkoutSaveModal from "@/components/add-workout/workout-save-modal";
 import { useState } from "react";
 import { workoutSettings } from "@/lib/workout-settings";
+import { useWorkoutSettings } from "@/hooks/use-workout-settings";
 
 export default function AddWorkout() {
-  const db = useSQLiteContext();
-  const drizzleDb = drizzle(db, { schema });
-  const { setSettings, isUpdated, setIsUpdated } = useWorkoutSettingsStore();
+
+  const { getWorkoutValues} = useWorkoutSettings();
   const [isVisible, setIsVisible] = useState<boolean>(false)
 
   const handleClose = () => {
@@ -23,8 +23,7 @@ export default function AddWorkout() {
   }
 
   const alertCallback = () => {
-        setSettings(workoutSettings.filter(value => value.id !== 7));
-        setIsUpdated(false);
+      getWorkoutValues()
   }
 
   return (
