@@ -1,61 +1,35 @@
-import React, { useEffect, Suspense } from "react";
-import { ActivityIndicator } from 'react-native';
+import React, { Suspense } from "react";
+import { ActivityIndicator } from "react-native";
 import { Stack } from "expo-router";
-import { useFonts } from "@expo-google-fonts/russo-one";
-import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { SQLiteProvider, openDatabaseSync } from 'expo-sqlite';
-import { drizzle } from 'drizzle-orm/expo-sqlite';
-import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
-import migrations from '@/drizzle/migrations';
-import { useDrizzleStudio } from 'expo-drizzle-studio-plugin';
-import * as schema from "@/db/schema";
-
-SplashScreen.preventAutoHideAsync();
-
-export const DATABASE_NAME = 'workout_db';
+import { SQLiteProvider} from "expo-sqlite";
+import useLoadAssets from "@/hooks/use-load-assets";
+import { DATABASE_NAME } from "@/db/client";
 
 export default function RootLayout() {
+  const { isLoaded } = useLoadAssets();
+  if (!isLoaded) return null;
+  return <RootLayoutNavigation />;
+}
 
-  
-  const [loaded, err] = useFonts({
-    "Russo One": require("@/assets/fonts/RussoOne-Regular.ttf")
-  })
-  const expoDb = openDatabaseSync(DATABASE_NAME);
-  const db = drizzle(expoDb, {schema});
-  const { success, error} = useMigrations(db, migrations);
-
-  useDrizzleStudio(expoDb);
-
-
-
-  useEffect(() => {
-    if( loaded || err ) {
-      SplashScreen.hideAsync();
-    }
-    if(success){
-      console.log(success)
-    }else{
-      console.log(error)
-    }
-    },[loaded, err])
-
-
-      return (
-        <Suspense fallback={<ActivityIndicator size="large" />}>
-          <SQLiteProvider
-          databaseName={DATABASE_NAME}
-          options={{enableChangeListener: true}}
-          useSuspense>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{headerShown: false, animation: "default"}} />
-        <Stack.Screen name="(timer)" options={{headerShown: false}} />
-        <Stack.Screen name="(add-workout)" options={{headerShown: false}} />
+function RootLayoutNavigation() {
+  return (
+    <Suspense fallback={<ActivityIndicator size="large" />}>
+      <SQLiteProvider
+        databaseName={DATABASE_NAME}
+        options={{ enableChangeListener: true }}
+        useSuspense
+      >
+        <Stack>
+          <Stack.Screen
+            name="(tabs)"
+            options={{ headerShown: false, animation: "default" }}
+          />
+          <Stack.Screen name="(timer)" options={{ headerShown: false }} />
+          <Stack.Screen name="(add-workout)" options={{ headerShown: false }} />
         </Stack>
-      <StatusBar style="light" />
+        <StatusBar style="light" />
       </SQLiteProvider>
-      </Suspense>
-    )
-
-
+    </Suspense>
+  );
 }
