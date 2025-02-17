@@ -1,6 +1,6 @@
 import { db } from "./client";
 import * as schema from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { eq, gt } from "drizzle-orm";
 
 export async function getWorkoutById(id: number) {
           const result = await db
@@ -19,3 +19,16 @@ export async function getAllWorkouts(){
     return result;
 }
 
+export async function getUserWorkouts(){
+  const result = await db
+  .query.workoutValues.findMany({
+    where : gt(schema.workoutValues.workoutId, 1),
+    with:{
+      settings: {
+        where: eq(schema.settings.id, schema.workoutValues.settingsId)
+      }
+    }
+  })
+ 
+return result;
+}
