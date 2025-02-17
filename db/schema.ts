@@ -13,6 +13,7 @@ export const settings = sqliteTable("settings", {
 export const workouts = sqliteTable("workouts", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   name: text("name").notNull(),
+  isActive: integer("is_active").default(0),
   createdAt: text("created_at").default(sql`(CURRENT_TIMESTAMP)`),
   lastUsed: text("last_used").default(sql`(CURRENT_TIMESTAMP)`),
 });

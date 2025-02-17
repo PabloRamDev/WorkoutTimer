@@ -1,22 +1,20 @@
 import { Text, View, SafeAreaView, TextInput } from "react-native";
 import { StyleSheet } from "react-native";
 import SettingsCardList from "@/components/index/settings-card-list";
-import MainActionButton from "@/components/index/main-action-button";
-import { useSQLiteContext } from "expo-sqlite";
-import { drizzle } from "drizzle-orm/expo-sqlite";
-import * as schema from "@/db/schema";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 import BackButton from "@/components/timer/back-button";
 import AddWorkoutButton from "@/components/add-workout/add-workout-button";
 import WorkoutSaveModal from "@/components/add-workout/workout-save-modal";
 import { useState } from "react";
-import { workoutSettings } from "@/lib/workout-settings";
 import { useWorkoutSettings } from "@/hooks/use-workout-settings";
+import { createWorkout } from "@/db/mutations";
 
 export default function AddWorkout() {
 
   const { getWorkoutValues} = useWorkoutSettings();
+  const {settings} = useWorkoutSettingsStore();
   const [isVisible, setIsVisible] = useState<boolean>(false)
+  const [text, onChangeText] = useState<string>("");
 
   const handleClose = () => {
     setIsVisible(false);
@@ -51,6 +49,8 @@ export default function AddWorkout() {
                 </Text>
           <TextInput
             style={indexStyles.textInput}
+            onChangeText={onChangeText}
+            value={text}
             placeholder="My Awesome Workout"
             placeholderTextColor="#8a9832"
           ></TextInput>
@@ -62,7 +62,7 @@ export default function AddWorkout() {
           <SettingsCardList />
         </View>
         <View style={indexStyles.mainButtonContainer}>
-          <AddWorkoutButton title="save" callback={() => setIsVisible(true)}/>
+          <AddWorkoutButton title="save" callback={() => createWorkout(settings, text)}/>
         </View>
       </View>
       <WorkoutSaveModal isVisible={isVisible} onClose={handleClose} title="Confirm" />

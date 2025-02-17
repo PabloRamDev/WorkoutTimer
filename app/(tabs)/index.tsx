@@ -8,12 +8,16 @@ import RestoreWorkoutButton from "@/components/index/restore-workout-button";
 import IconPressable from "@/components/index/icon-pressable";
 import { Link, useRouter } from "expo-router";
 import { useWorkoutSettings } from "@/hooks/use-workout-settings";
+import { useSQLiteContext } from "expo-sqlite";
+import { useDrizzleStudio } from "expo-drizzle-studio-plugin";
 
 export default function Index() {
 
   const router = useRouter();
   const { isUpdated } = useWorkoutSettingsStore();
   const { getWorkoutValues } = useWorkoutSettings();
+  const db = useSQLiteContext();
+  useDrizzleStudio(db);
 
   useEffect(() => {
     getWorkoutValues();

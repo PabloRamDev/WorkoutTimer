@@ -9,6 +9,7 @@ import { and, eq } from 'drizzle-orm';
 import { workoutSettings } from '@/lib/workout-settings';
 import { useWorkoutSettingsStore } from '@/state/workout-settings-store';
 import { validatePathConfig } from 'expo-router/build/fork/getPathFromState-forks';
+import { restoreWorkoutValues } from '@/db/mutations';
 
 export default function RestoreWorkoutButton() {
 
@@ -21,15 +22,16 @@ export default function RestoreWorkoutButton() {
       workoutId: number
     ) => {
       for (const setting of settings) {
-        await drizzleDb
-          .update(schema.workoutValues)
-          .set({ value: setting.value })
-          .where(
-            and(
-              eq(schema.workoutValues.workoutId, workoutId),
-              eq(schema.workoutValues.settingsId, setting.id)
-            )
-          );
+        await restoreWorkoutValues(setting.value, workoutId, setting.id)
+        // await drizzleDb
+        //   .update(schema.workoutValues)
+        //   .set({ value: setting.value})
+        //   .where(
+        //     and(
+        //       eq(schema.workoutValues.workoutId, workoutId),
+        //       eq(schema.workoutValues.settingsId, setting.id)
+        //     )
+        //   );
       }
 
       setSettings(workoutSettings.filter(value => value.id !== 7));

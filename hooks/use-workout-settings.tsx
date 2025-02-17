@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { getWorkoutById } from "@/db/queries"; // Replace with your actual API import
+import { getAllWorkouts, getWorkoutById } from "@/db/queries"; // Replace with your actual API import
 import { workoutSettings } from "@/lib/workout-settings";
 import { workoutSettingsState } from "@/types/settings-card";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
@@ -10,6 +10,9 @@ export function useWorkoutSettings() {
 
     const getWorkoutValues = async () => {
       const data = await getWorkoutById(1);
+      const workouts = await getAllWorkouts();
+
+      console.log(workouts)
 
       const newWorkoutSettings = workoutSettings.map((item) => {
         if (data) {

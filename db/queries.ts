@@ -14,3 +14,8 @@ export async function getWorkoutById(id: number) {
           return result;
 }
 
+export async function getAllWorkouts(){
+    const result = await db.select().from(schema.workouts);
+    return result;
+}
+

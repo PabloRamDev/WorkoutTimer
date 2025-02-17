@@ -1,0 +1,31 @@
+import { db } from "./client";
+import * as schema from "@/db/schema";
+import { workoutSettingsState } from "@/types/settings-card";
+import { eq, and } from "drizzle-orm";
+
+export async function restoreDefaultWorkout(id: number) {
+          const result = await db
+            .update(schema.workouts)
+            .set({isActive: 1})
+          return result;
+}
+
+export async function restoreWorkoutValues(settingValue: number, workoutId: number, settingId: number){
+          return await db.update(schema.workoutValues)
+              .set({ value: settingValue})
+              .where(
+                and(
+                  eq(schema.workoutValues.workoutId, workoutId),
+                  eq(schema.workoutValues.settingsId, settingId)
+                )
+              );
+}
+
+export async function createWorkout(settings: workoutSettingsState[],workoutName: string){
+  const insertedId =  await db.insert(schema.workouts).values({name: workoutName}).returning({workoutId: schema.workouts.id});
+
+  for (const setting of settings){
+    await db.insert(schema.workoutValues).values({workoutId: insertedId[0].workoutId, settingsId: setting.id, value: setting.value})
+  }
+   
+}
