@@ -27,6 +27,7 @@ function RootLayoutNavigation() {
           />
           <Stack.Screen name="(timer)" options={{ headerShown: false }} />
           <Stack.Screen name="(add-workout)" options={{ headerShown: false }} />
+          <Stack.Screen name="(workouts)" options={{ headerShown: false }} />
         </Stack>
         <StatusBar style="light" />
       </SQLiteProvider>

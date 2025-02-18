@@ -5,23 +5,34 @@ import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 import BackButton from "@/components/timer/back-button";
 import AddWorkoutButton from "@/components/add-workout/add-workout-button";
 import WorkoutSaveModal from "@/components/add-workout/workout-save-modal";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useWorkoutSettings } from "@/hooks/use-workout-settings";
 import { createWorkout } from "@/db/mutations";
+import { getUserWorkouts } from "@/db/queries";
+import WorkoutsList from "@/components/my-workouts/workouts-list";
+import { workout } from "@/types/workout";
 
-export default function MyWorkouts() {
-  const { getWorkoutValues } = useWorkoutSettings();
-  const { settings } = useWorkoutSettingsStore();
+export default function Workouts() {
+
   const [isVisible, setIsVisible] = useState<boolean>(false);
-  const [text, onChangeText] = useState<string>("");
+  const [workouts, setWorkouts] = useState<any[]>([]);
+  const { getUserWorkoutsValues } = useWorkoutSettings()
+
 
   const handleClose = () => {
     setIsVisible(false);
   };
 
-  const alertCallback = () => {
-    getWorkoutValues();
-  };
+
+  useEffect(() => {
+    const setUserWorkouts = async () => {
+      const data = await getUserWorkoutsValues()
+      setWorkouts(data)
+    }
+
+    setUserWorkouts()
+
+  },[])
 
   return (
     <SafeAreaView style={indexStyles.safeArea}>
@@ -38,38 +49,22 @@ export default function MyWorkouts() {
         >
           <BackButton
             color="#E6FD54"
-            alert={{
-              title: "Exit without saving",
-              message: "Are you sure leaving without saving?",
-              ok: { text: "Ok", callback: alertCallback },
-              cancel: { text: "Cancel" },
-            }}
           />
           <View style={indexStyles.titleContainer}>
             <Text style={indexStyles.title}>My Workouts</Text>
             {/* <Text style={indexStyles.subtitle}> Set up your workout</Text> */}
           </View>
         </View>
-        <View style={indexStyles.inputContainer}>
-          <Text style={indexStyles.label}>Workout Name</Text>
-          <TextInput
-            style={indexStyles.textInput}
-            onChangeText={onChangeText}
-            value={text}
-            placeholder="My Awesome Workout"
-            placeholderTextColor="#8a9832"
-          ></TextInput>
-        </View>
         <View style={indexStyles.settingsContainer}>
-          <Text style={indexStyles.label}>Workout Settings</Text>
-          <SettingsCardList />
+     
+          <WorkoutsList workouts={workouts} />
         </View>
-        <View style={indexStyles.mainButtonContainer}>
+        {/* <View style={indexStyles.mainButtonContainer}>
           <AddWorkoutButton
-            title="save"
-            callback={() => createWorkout(settings, text)}
+            title=""
+            callback={() => console.log("hola")}
           />
-        </View>
+        </View> */}
       </View>
       <WorkoutSaveModal
         isVisible={isVisible}

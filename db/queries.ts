@@ -14,21 +14,26 @@ export async function getWorkoutById(id: number) {
           return result;
 }
 
-export async function getAllWorkouts(){
-    const result = await db.select().from(schema.workouts);
+export async function getAllWorkouts(withoutDefault?: boolean){
+  if(withoutDefault){
+    const result = await db.select().from(schema.workouts).where(gt(schema.workouts.id, 1));
+    return result
+  } 
+  const result = await db.select().from(schema.workouts)
+
     return result;
 }
 
 export async function getUserWorkouts(){
+
+
   const result = await db
-  .query.workoutValues.findMany({
-    where : gt(schema.workoutValues.workoutId, 1),
-    with:{
-      settings: {
-        where: eq(schema.settings.id, schema.workoutValues.settingsId)
-      }
-    }
-  })
- 
+  .select()
+  .from(schema.workouts)
+  .where(gt(schema.workouts.id, 1))
+  .leftJoin(schema.workoutValues,
+    eq(schema.workoutValues.workoutId, schema.workouts.id)
+  );
 return result;
+ 
 }

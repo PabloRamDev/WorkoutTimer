@@ -1,56 +1,98 @@
-import React from 'react'
-import { View, Text, StyleSheet, NativeSyntheticEvent, TextInputChangeEventData } from 'react-native'
-import { Image, ImageSource } from 'expo-image'
-import { settingsCardProps } from '@/types/settings-card'
-import { useWorkoutSettingsStore } from '@/state/workout-settings-store'
+import React from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  NativeSyntheticEvent,
+  TextInputChangeEventData,
+  Pressable,
+} from "react-native";
+import { Image, ImageSource } from "expo-image";
+import { settingsCardProps } from "@/types/settings-card";
+import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
+import { MaterialIcons } from "@expo/vector-icons";
+import IconPressable from "../index/icon-pressable";
 
-
-export default function WorkoutCard(settings : settingsCardProps[]) {
-
-
+export default function WorkoutCard({
+  workoutName,
+  settings,
+}: {
+  workoutName: string;
+  settings: settingsCardProps[];
+}) {
   return (
     <View style={settingsCardStyle.mainContainer}>
-                <View style={settingsCardStyle.textSection}>
-        {
-            settings.map(prop => {
-                return (<Text style={settingsCardStyle.title}>{`${prop.title} : ${prop.value}`}</Text>)
-            })
-        }
+      <View style={settingsCardStyle.headerSection}>
+        <Text style={settingsCardStyle.titleText}>{workoutName}</Text>
+        <View style={settingsCardStyle.headerActions}>
+          <IconPressable
+            icon="play-circle"
+            onPress={() => console.log("hola")}
+            size={24}
+          />
+          <IconPressable
+            icon="delete"
+            onPress={() => console.log("hola")}
+            size={24}
+          />
+          <IconPressable
+            icon="edit"
+            onPress={() => console.log("hola")}
+            size={24}
+          />
         </View>
+      </View>
 
-
-
+      <View style={settingsCardStyle.textSection}>
+        {settings.map((prop) => {
+          return (
+            <Text
+              key={prop.title + workoutName}
+              style={settingsCardStyle.settingText}
+            >{`${prop.title} : ${prop.value}`}</Text>
+          );
+        })}
+      </View>
     </View>
-  )
+  );
 }
 
 const settingsCardStyle = StyleSheet.create({
-    mainContainer: {
-        flex: 1,
-        padding: 16,
-        width: "100%",
-        flexDirection:"row",
-        borderRadius: 12,
-        backgroundColor: "#2B3035",
-        gap: "auto",
-        height: "auto",
-        maxHeight: 95
-    },
-    textSection: {
-        width: "60%",
-        flexDirection: "row",
-        gap: 8,
-    },
-    title: {
-        flex: 1,
-        fontFamily: "Russo One",
-        fontSize: 16,
-        color: "#fff",
-        textTransform: "uppercase",
-    },
-    icon:{
-        width: 40,
-        height: 40
-    }
-
-})
+  mainContainer: {
+    padding: 16,
+    width: "100%",
+    flexDirection: "column",
+    borderRadius: 12,
+    backgroundColor: "#2B3035",
+    gap: 4,
+    height: "auto",
+  },
+  headerSection: {
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  headerActions: {
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: 4,
+  },
+  titleText: {
+    fontFamily: "Russo One",
+    fontSize: 18,
+    color: "#E6FD54",
+  },
+  textSection: {
+    width: "100%",
+  },
+  settingText: {
+    flex: 1,
+    fontFamily: "Russo One",
+    fontSize: 14,
+    color: "#fff",
+  },
+  icon: {
+    width: 40,
+    height: 40,
+  },
+});

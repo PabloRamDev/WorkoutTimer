@@ -8,6 +8,8 @@ import WorkoutSaveModal from "@/components/add-workout/workout-save-modal";
 import { useState } from "react";
 import { useWorkoutSettings } from "@/hooks/use-workout-settings";
 import { createWorkout } from "@/db/mutations";
+import { useRouter } from "expo-router";
+import { workoutSettingsState } from "@/types/settings-card";
 
 export default function AddWorkout() {
 
@@ -16,12 +18,19 @@ export default function AddWorkout() {
   const [isVisible, setIsVisible] = useState<boolean>(false)
   const [text, onChangeText] = useState<string>("");
 
+  const router = useRouter();
+
   const handleClose = () => {
     setIsVisible(false);
   }
 
   const alertCallback = () => {
       getWorkoutValues()
+  }
+
+  const saveWorkout = async (settings: workoutSettingsState[], name: string) => {
+    console.log(settings)
+    await createWorkout(settings, text).then(() => router.push("/(workouts)/workouts"));
   }
 
   return (
@@ -62,7 +71,7 @@ export default function AddWorkout() {
           <SettingsCardList />
         </View>
         <View style={indexStyles.mainButtonContainer}>
-          <AddWorkoutButton title="save" callback={() => createWorkout(settings, text)}/>
+          <AddWorkoutButton title="save" callback={() => saveWorkout(settings, text)}/>
         </View>
       </View>
       <WorkoutSaveModal isVisible={isVisible} onClose={handleClose} title="Confirm" />

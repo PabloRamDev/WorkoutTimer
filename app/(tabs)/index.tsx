@@ -48,7 +48,7 @@ export default function Index() {
 
             <IconPressable
               icon="library-books"
-              onPress={() => console.log("add")}
+              onPress={() => router.push("/(workouts)/workouts")}
               size={28}
             />
           </View>
