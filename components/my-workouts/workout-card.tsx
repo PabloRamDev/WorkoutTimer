@@ -16,9 +16,11 @@ import IconPressable from "../index/icon-pressable";
 export default function WorkoutCard({
   workoutName,
   settings,
+  onStart,
 }: {
   workoutName: string;
   settings: settingsCardProps[];
+  onStart: () => void;
 }) {
   return (
     <View style={settingsCardStyle.mainContainer}>
@@ -27,7 +29,7 @@ export default function WorkoutCard({
         <View style={settingsCardStyle.headerActions}>
           <IconPressable
             icon="play-circle"
-            onPress={() => console.log("hola")}
+            onPress={onStart}
             size={24}
           />
           <IconPressable

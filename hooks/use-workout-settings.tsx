@@ -1,12 +1,16 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 
 import { getAllWorkouts, getUserWorkouts, getWorkoutById } from "@/db/queries"; // Replace with your actual API import
 import { workoutSettings } from "@/lib/workout-settings";
-import { workoutSettingsState } from "@/types/settings-card";
+import { workoutSettingsState, workoutSettingValueEnum } from "@/types/settings-card";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
+import { useWorkoutTimerStore } from "@/state/workout-timer-store";
+import dayjs from "dayjs";
 
 export function useWorkoutSettings() {
-  const { setSettings, isUpdated, setIsUpdated } = useWorkoutSettingsStore();
+  const { setSettings, settings, isUpdated, setIsUpdated } = useWorkoutSettingsStore();
+    const { setCurrentInterval, setWorkRestIntervals, setGlobalTimer } =
+      useWorkoutTimerStore();
 
     const getWorkoutValues = async (id?: number) => {
       const data = await getWorkoutById(id ? id: 1);
@@ -44,28 +48,7 @@ export function useWorkoutSettings() {
       const userWorkouts = await getAllWorkouts(true);
 
       let workoutWithValues = [];
-    
-      // return userWorkouts.map(async (workout) => {
-      //   const userWorkoutValues = await getWorkoutById(workout.id)
-
-      //   const workoutWithSettings = workoutSettings.map(setting => {
-      //     const newValue = userWorkoutValues.find(
-      //       (values) => values.workoutValues.settingsId === setting.id
-      //     );
-
-      //     return {
-      //       ...setting,
-      //       value: newValue?.workoutValues.value
-      //     }
-
-      //   })
-
-      //   return {
-      //     ...workout,
-      //     settings: workoutWithSettings
-      //   }
-
-      // })
+   
       
       for (const workout of userWorkouts){
         const userWorkoutValues = await getWorkoutById(workout.id)
@@ -91,7 +74,47 @@ export function useWorkoutSettings() {
       return workoutWithValues
     };
 
+    const setWorkoutTimer = (settings: workoutSettingsState[]) => {
 
-    return { getWorkoutValues, getUserWorkoutsValues }
+      const timeBasedSettings = 
+            settings.filter(
+              (setting) =>
+                setting.valueType === workoutSettingValueEnum.TIME &&
+                setting.id !== 1 &&
+                setting.id !== 6
+            )
+      
+        const preparation = settings[0];
+      
+        const cycles = settings[3];
+        const sets = settings[4];
+        const restBetweenSets = settings[5];
+            
+        const mainButtonCallback = async () => {
+          const intervals = [preparation];
+      
+          for (let i = 0; i < sets.value; i++) {
+            for (let j = 0; j < cycles.value; j++) {
+              intervals.push(...timeBasedSettings);
+            }
+            if (sets.value > 1) {
+              intervals.push(restBetweenSets);
+            }
+          }
+          setCurrentInterval(preparation, 0);
+          setWorkRestIntervals([
+            ...intervals.filter(
+              (item, index) => item.id !== 7 && index !== intervals.length - 1
+            ),
+            workoutSettings[6],
+          ]);
+          setGlobalTimer();
+        };
+
+        return mainButtonCallback();
+    }
+
+
+    return { getWorkoutValues, getUserWorkoutsValues, setWorkoutTimer }
 
 }
