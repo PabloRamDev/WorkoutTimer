@@ -49,6 +49,7 @@ export default function Workouts() {
         >
           <BackButton
             color="#E6FD54"
+            toHome={true}
           />
           <View style={indexStyles.titleContainer}>
             <Text style={indexStyles.title}>My Workouts</Text>

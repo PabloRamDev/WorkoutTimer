@@ -1,14 +1,14 @@
-import { useEffect, useMemo } from "react";
 
-import { getAllWorkouts, getUserWorkouts, getWorkoutById } from "@/db/queries"; // Replace with your actual API import
+
+import { getAllWorkouts, getWorkoutById } from "@/db/queries"; // Replace with your actual API import
 import { workoutSettings } from "@/lib/workout-settings";
 import { workoutSettingsState, workoutSettingValueEnum } from "@/types/settings-card";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 import { useWorkoutTimerStore } from "@/state/workout-timer-store";
-import dayjs from "dayjs";
+
 
 export function useWorkoutSettings() {
-  const { setSettings, settings, isUpdated, setIsUpdated } = useWorkoutSettingsStore();
+  const { setSettings, setIsUpdated } = useWorkoutSettingsStore();
     const { setCurrentInterval, setWorkRestIntervals, setGlobalTimer } =
       useWorkoutTimerStore();
 

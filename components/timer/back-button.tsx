@@ -17,9 +17,10 @@ type alertProps = {
 type backButtonProps = {
     color?: string
     text?: boolean,
-    alert?: alertProps
+    alert?: alertProps,
+    toHome?: boolean
 }
-export default function BackButton({color, text, alert}: backButtonProps) {
+export default function BackButton({color, text, alert, toHome}: backButtonProps) {
 
     
     const createAlert = (props: alertProps) => {
@@ -36,7 +37,7 @@ export default function BackButton({color, text, alert}: backButtonProps) {
 
   return (
 
-        <Pressable style={backButtonStyles.mainContainer} onPress={alert ? () => createAlert(alert) : () => router.back() }>
+        <Pressable style={backButtonStyles.mainContainer} onPress={alert ? () => createAlert(alert) : toHome ? () => router.push("/(tabs)") : () => router.back() }>
             <MaterialIcons name='arrow-back' size={24} color={color ?? "#1D2126"}/>
             {         text &&<Text style={[backButtonStyles.text, {color: color}]}>
                 Back
