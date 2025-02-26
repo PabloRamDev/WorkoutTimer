@@ -1,6 +1,6 @@
 
 
-import { getAllWorkouts, getWorkoutById } from "@/db/queries"; // Replace with your actual API import
+import { getActiveWorkout, getAllWorkouts, getWorkoutById, getWorkoutNameById } from "@/db/queries"; // Replace with your actual API import
 import { workoutSettings } from "@/lib/workout-settings";
 import { workoutSettingsState, workoutSettingValueEnum } from "@/types/settings-card";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
@@ -8,12 +8,14 @@ import { useWorkoutTimerStore } from "@/state/workout-timer-store";
 
 
 export function useWorkoutSettings() {
-  const { setSettings, setIsUpdated } = useWorkoutSettingsStore();
+  const { setSettings, setIsUpdated, setWorkoutName } = useWorkoutSettingsStore();
     const { setCurrentInterval, setWorkRestIntervals, setGlobalTimer } =
       useWorkoutTimerStore();
 
     const getWorkoutValues = async (id?: number) => {
-      const data = await getWorkoutById(id ? id: 1);
+      const activeWorkout = await getActiveWorkout();
+      const data = await getWorkoutById(activeWorkout ? activeWorkout.id: 1);
+      const workoutData = await getWorkoutNameById(activeWorkout ? activeWorkout.id: 1);
 
 
       const newWorkoutSettings = workoutSettings.map((item) => {
@@ -36,6 +38,9 @@ export function useWorkoutSettings() {
           };
         }
       });
+      if(workoutData){
+        setWorkoutName(workoutData.name);
+      }
       setSettings(
         newWorkoutSettings.filter(
           (setting) => setting?.id !== 7

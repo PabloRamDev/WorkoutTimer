@@ -5,6 +5,8 @@ import { create } from "zustand";
 
 interface WorkoutSettingsStore {
   settings: workoutSettingsState[];
+  workoutName: string;
+  setWorkoutName: (workoutName: string) => void;
   currentWorkoutId: number;
   setCurrentWokroutId: (id:number) => void;
   isUpdated: boolean;
@@ -15,6 +17,10 @@ interface WorkoutSettingsStore {
 
 export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => ({
   settings: workoutSettings.filter(item => item.id !== 7),
+  workoutName: "Set up your workout",
+  setWorkoutName :(workoutName) => set((state) => ({
+    workoutName: workoutName
+  })) ,
   currentWorkoutId: 1,
   setCurrentWokroutId: (id) => set((state) => ({
     currentWorkoutId: id,

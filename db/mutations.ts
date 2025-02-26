@@ -3,15 +3,18 @@ import * as schema from "@/db/schema";
 import { workoutSettingsState } from "@/types/settings-card";
 import { eq, and } from "drizzle-orm";
 
-export async function restoreDefaultWorkout(id: number) {
+export async function setActivetWorkout(id: number, status: 1 | 0) {
           const result = await db
             .update(schema.workouts)
-            .set({isActive: 1})
+            .set({isActive: status})
+            .where(eq(schema.workouts.id, id))
           return result;
 }
 
 export async function restoreWorkoutValues(settingValue: number, workoutId: number, settingId: number){
-          return await db.update(schema.workoutValues)
+
+           await setActivetWorkout(1,1);
+           await db.update(schema.workoutValues)
               .set({ value: settingValue})
               .where(
                 and(
@@ -27,5 +30,7 @@ export async function createWorkout(settings: workoutSettingsState[],workoutName
   for (const setting of settings){
     await db.insert(schema.workoutValues).values({workoutId: insertedId[0].workoutId, settingsId: setting.id, value: setting.value})
   }
+
+  return insertedId;
    
 }

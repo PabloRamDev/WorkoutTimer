@@ -15,7 +15,7 @@ export default function RestoreWorkoutButton() {
 
     const db = useSQLiteContext();
     const drizzleDb = drizzle(db, { schema });
-    const {setSettings, setIsUpdated} = useWorkoutSettingsStore()
+    const {setSettings, setIsUpdated, setCurrentWokroutId, setWorkoutName} = useWorkoutSettingsStore()
   
     const updateDefaultWorkoutValues = async (
       settings: workoutSettingsState[],
@@ -35,6 +35,8 @@ export default function RestoreWorkoutButton() {
       }
 
       setSettings(workoutSettings.filter(value => value.id !== 7));
+      setWorkoutName("Set up your workout")
+      setCurrentWokroutId(1)
       setIsUpdated(false);
     };
   return (

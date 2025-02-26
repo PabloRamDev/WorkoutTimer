@@ -4,18 +4,28 @@ import WorkoutCard from "./workout-card";
 import { workout } from "@/types/workout";
 import { useWorkoutSettings } from "@/hooks/use-workout-settings";
 import { useRouter } from "expo-router";
+import { setActivetWorkout } from "@/db/mutations";
+import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
+import { getActiveWorkout } from "@/db/queries";
 
 
 export default function WorkoutsList({workouts}: {workouts: workout[]}) {
 
   const {setWorkoutTimer} = useWorkoutSettings()
+  const {setCurrentWokroutId} = useWorkoutSettingsStore()
   const router = useRouter();
 
   return (
     <ScrollView contentContainerStyle={settingsCardListStyles.container}>
       {workouts.map((item) => {
-        return <WorkoutCard key={item.id} settings={item.settings} workoutName={item.name} onStart={() => {
+        return <WorkoutCard key={item.id} settings={item.settings} workoutName={item.name} onStart={async () => {
+          const activeWorkout = await getActiveWorkout();
           setWorkoutTimer(item.settings)
+          //set default workout disabled
+          setActivetWorkout(activeWorkout ? activeWorkout.id : 1, 0)
+          //set current workout Active
+          setActivetWorkout(item.id, 1)
+          setCurrentWokroutId(item.id)
           router.push("/(timer)/timer")
 
         }

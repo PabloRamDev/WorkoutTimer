@@ -14,6 +14,24 @@ export async function getWorkoutById(id: number) {
           return result;
 }
 
+export async function getActiveWorkout() {
+    const result = await db.query.workouts.findFirst({
+      where: eq(schema.workouts.isActive, 1)
+    })
+
+    return result;
+}
+
+
+export async function getWorkoutNameById(id: number) {
+  const result = await db.query.workouts.findFirst({
+    where: eq(schema.workouts.id, id)
+  })
+
+  return result;
+
+}
+
 export async function getAllWorkouts(withoutDefault?: boolean){
   if(withoutDefault){
     const result = await db.select().from(schema.workouts).where(gt(schema.workouts.id, 1));

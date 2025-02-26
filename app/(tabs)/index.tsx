@@ -14,7 +14,7 @@ import { useDrizzleStudio } from "expo-drizzle-studio-plugin";
 export default function Index() {
 
   const router = useRouter();
-  const { isUpdated } = useWorkoutSettingsStore();
+  const { isUpdated, currentWorkoutId, workoutName } = useWorkoutSettingsStore();
   const { getWorkoutValues } = useWorkoutSettings();
   const db = useSQLiteContext();
   useDrizzleStudio(db);
@@ -37,7 +37,7 @@ export default function Index() {
         >
           <View style={indexStyles.titleContainer}>
             <Text style={indexStyles.title}>The Workout Timer</Text>
-            <Text style={indexStyles.subtitle}> Set up your workout</Text>
+            <Text style={indexStyles.subtitle}>{workoutName}</Text>
           </View>
           <View style={{ flexDirection: "row", gap: 8, width: "auto" }}>
             <IconPressable

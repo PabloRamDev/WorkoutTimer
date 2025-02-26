@@ -1,16 +1,10 @@
 import { Text, View, SafeAreaView, TextInput } from "react-native";
 import { StyleSheet } from "react-native";
-import SettingsCardList from "@/components/index/settings-card-list";
-import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 import BackButton from "@/components/timer/back-button";
-import AddWorkoutButton from "@/components/add-workout/add-workout-button";
 import WorkoutSaveModal from "@/components/add-workout/workout-save-modal";
 import { useEffect, useState } from "react";
 import { useWorkoutSettings } from "@/hooks/use-workout-settings";
-import { createWorkout } from "@/db/mutations";
-import { getUserWorkouts } from "@/db/queries";
 import WorkoutsList from "@/components/my-workouts/workouts-list";
-import { workout } from "@/types/workout";
 
 export default function Workouts() {
 
@@ -53,19 +47,11 @@ export default function Workouts() {
           />
           <View style={indexStyles.titleContainer}>
             <Text style={indexStyles.title}>My Workouts</Text>
-            {/* <Text style={indexStyles.subtitle}> Set up your workout</Text> */}
           </View>
         </View>
         <View style={indexStyles.settingsContainer}>
-     
           <WorkoutsList workouts={workouts} />
         </View>
-        {/* <View style={indexStyles.mainButtonContainer}>
-          <AddWorkoutButton
-            title=""
-            callback={() => console.log("hola")}
-          />
-        </View> */}
       </View>
       <WorkoutSaveModal
         isVisible={isVisible}
