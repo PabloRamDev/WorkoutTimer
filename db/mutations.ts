@@ -42,6 +42,6 @@ export async function updateWorkout(settings: workoutSettingsState[], workoutId:
   }
 
   for (const setting of settings){
-    await db.insert(schema.workoutValues).values({workoutId: workoutId, settingsId: setting.id, value: setting.value})
+    await db.update(schema.workoutValues).set({workoutId: workoutId, settingsId: setting.id, value: setting.value}).where(and(eq(schema.workoutValues.workoutId, workoutId),eq(schema.workoutValues.settingsId, setting.id)))
   }   
 }

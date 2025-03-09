@@ -26,6 +26,7 @@ export default function AddWorkout() {
 
   const alertCallback = () => {
       getWorkoutValues()
+      router.back()
   }
 
   const saveWorkout = async (settings: workoutSettingsState[], name: string) => {

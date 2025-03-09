@@ -11,7 +11,7 @@ type alertProps = {
     },
     ok: {
         text: string,
-        callback: () => void,
+        callback?: () => void,
     }
 }
 type backButtonProps = {
@@ -31,7 +31,7 @@ export default function BackButton({color, text, alert, toHome}: backButtonProps
               style: 'cancel',
             },
             {text: props.ok.text, onPress: () => (
-                props.ok.callback(),
+                props.ok.callback ? props.ok.callback() :
                 router.back())},]
     )}
 
