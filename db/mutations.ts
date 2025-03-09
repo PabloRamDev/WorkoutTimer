@@ -34,3 +34,14 @@ export async function createWorkout(settings: workoutSettingsState[],workoutName
   return insertedId;
    
 }
+
+export async function updateWorkout(settings: workoutSettingsState[], workoutId: number, workoutName?: string){
+
+  if(workoutName){
+    await db.update(schema.workouts).set({name: workoutName}).where(eq(schema.workouts.id, workoutId)).returning({workoutId: schema.workouts.id});
+  }
+
+  for (const setting of settings){
+    await db.insert(schema.workoutValues).values({workoutId: workoutId, settingsId: setting.id, value: setting.value})
+  }   
+}

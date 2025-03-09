@@ -12,6 +12,7 @@ export default function TabLayout() {
         }
         })}>
         <Tabs.Screen name='add-workout' options={{href: null, headerShown: false}}/>
+        <Tabs.Screen name='edit-workout' options={{href: null, headerShown: false}}/>
 
     </Tabs>
   )
