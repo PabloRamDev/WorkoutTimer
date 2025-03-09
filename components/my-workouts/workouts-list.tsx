@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import WorkoutCard from "./workout-card";
 import { workout } from "@/types/workout";
@@ -8,10 +8,23 @@ import { setActivetWorkout } from "@/db/mutations";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 import { getActiveWorkout } from "@/db/queries";
 
-export default function WorkoutsList({ workouts }: { workouts: workout[] }) {
-  const { setWorkoutTimer } = useWorkoutSettings();
+export default function WorkoutsList() {
+  const { setWorkoutTimer, removeWorkout } = useWorkoutSettings();
   const { setCurrentWokroutId, setSettings, setWorkoutName } = useWorkoutSettingsStore();
   const router = useRouter();
+  const [workouts, setWorkouts] = useState<any[]>([]);
+  const { getUserWorkoutsValues } = useWorkoutSettings();
+
+  useEffect(() => {
+    const setUserWorkouts = async () => {
+      const data = await getUserWorkoutsValues()
+      setWorkouts(data)
+    }
+
+    setUserWorkouts()
+
+  },[])
+
 
   return (
     <ScrollView contentContainerStyle={settingsCardListStyles.container}>
@@ -39,6 +52,10 @@ export default function WorkoutsList({ workouts }: { workouts: workout[] }) {
               setWorkoutName(item.name)
               router.push("/(add-workout)/edit-workout");
 
+            }}
+
+            onDelete={async () => {
+              await removeWorkout(item.id).then((data) => setWorkouts(workouts.filter(item => item.id !== data)) )
             }}
           />
         );

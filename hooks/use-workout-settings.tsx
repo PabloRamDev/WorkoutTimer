@@ -5,6 +5,7 @@ import { workoutSettings } from "@/lib/workout-settings";
 import { workoutSettingsState, workoutSettingValueEnum } from "@/types/settings-card";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 import { useWorkoutTimerStore } from "@/state/workout-timer-store";
+import { deleteWorkout, setActivetWorkout } from "@/db/mutations";
 
 
 export function useWorkoutSettings() {
@@ -79,6 +80,22 @@ export function useWorkoutSettings() {
       return workoutWithValues
     };
 
+    const removeWorkout = async (workoutId: number) => {
+
+      const activeWorkout = await getActiveWorkout()
+      console.log(activeWorkout)
+
+      if(activeWorkout?.id !== workoutId){
+        await deleteWorkout(workoutId)
+      }else{
+        await setActivetWorkout(1,1);
+        await deleteWorkout(workoutId);
+      }
+
+      return workoutId
+
+    }
+
     const setWorkoutTimer = (settings: workoutSettingsState[]) => {
 
       const timeBasedSettings = 
@@ -120,6 +137,6 @@ export function useWorkoutSettings() {
     }
 
 
-    return { getWorkoutValues, getUserWorkoutsValues, setWorkoutTimer }
+    return { getWorkoutValues, getUserWorkoutsValues, setWorkoutTimer, removeWorkout }
 
 }

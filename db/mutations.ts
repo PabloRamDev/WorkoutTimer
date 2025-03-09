@@ -45,3 +45,10 @@ export async function updateWorkout(settings: workoutSettingsState[], workoutId:
     await db.update(schema.workoutValues).set({workoutId: workoutId, settingsId: setting.id, value: setting.value}).where(and(eq(schema.workoutValues.workoutId, workoutId),eq(schema.workoutValues.settingsId, setting.id)))
   }   
 }
+
+export async function deleteWorkout(workoutId: number){
+
+  await Promise.all([db.delete(schema.workouts).where(eq(schema.workouts.id, workoutId)), db.delete(schema.workoutValues).where(eq(schema.workoutValues.workoutId, workoutId))])
+
+
+}

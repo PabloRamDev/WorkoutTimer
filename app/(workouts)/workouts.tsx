@@ -9,8 +9,7 @@ import WorkoutsList from "@/components/my-workouts/workouts-list";
 export default function Workouts() {
 
   const [isVisible, setIsVisible] = useState<boolean>(false);
-  const [workouts, setWorkouts] = useState<any[]>([]);
-  const { getUserWorkoutsValues } = useWorkoutSettings()
+
 
 
   const handleClose = () => {
@@ -18,15 +17,6 @@ export default function Workouts() {
   };
 
 
-  useEffect(() => {
-    const setUserWorkouts = async () => {
-      const data = await getUserWorkoutsValues()
-      setWorkouts(data)
-    }
-
-    setUserWorkouts()
-
-  },[])
 
   return (
     <SafeAreaView style={indexStyles.safeArea}>
@@ -50,7 +40,7 @@ export default function Workouts() {
           </View>
         </View>
         <View style={indexStyles.settingsContainer}>
-          <WorkoutsList workouts={workouts} />
+          <WorkoutsList />
         </View>
       </View>
       <WorkoutSaveModal

@@ -18,11 +18,13 @@ export default function WorkoutCard({
   settings,
   onStart,
   onEdit,
+  onDelete,
 }: {
   workoutName: string;
   settings: settingsCardProps[];
   onStart: () => void;
   onEdit: () => void;
+  onDelete: () => void;
 }) {
   return (
     <View style={settingsCardStyle.mainContainer}>
@@ -34,16 +36,17 @@ export default function WorkoutCard({
             onPress={onStart}
             size={24}
           />
-          <IconPressable
-            icon="delete"
-            onPress={() => console.log("hola")}
-            size={24}
-          />
-          <IconPressable
+            <IconPressable
             icon="edit"
             onPress={onEdit}
             size={24}
           />
+          <IconPressable
+            icon="delete"
+            onPress={onDelete}
+            size={24}
+          />
+        
         </View>
       </View>
 
