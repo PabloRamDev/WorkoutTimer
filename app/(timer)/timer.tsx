@@ -48,7 +48,7 @@ export default function Timer() {
 
   useIntervalTimer({
     intervalMs: 1000, // 1-second interval
-    isActive: currentInterval?.status === workoutTimerStatus.RUNNING && currentInterval?.item?.id !== 7,
+    isActive: (currentInterval?.status === workoutTimerStatus.RUNNING) && currentInterval?.item?.id !== 7,
     onTick: () => {
       if (currentInterval && currentInterval.time !== undefined) {
   
@@ -67,9 +67,7 @@ export default function Timer() {
         ) {
           vibrate();
           playAudio(clockBeepPlayer);
-        
         }
-  
       } 
       globalTimerCountDown();
       currentTimerTimeUpdate(-1);
@@ -97,7 +95,7 @@ export default function Timer() {
 
         <View style={timerStyles.timerContainer}>
 
-          <TotalTimeComponent />
+          {/* <TotalTimeComponent /> */}
           {currentInterval && currentInterval?.item !== null ? (
             <>
               <TimerComponent time={currentInterval.time} />

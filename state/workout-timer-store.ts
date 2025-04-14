@@ -21,9 +21,9 @@ interface WorkoutTimerStore {
   };
   setCurrentInterval: (interval: workoutSettingsState, index: number) => void;
   setWorkRestIntervals: (intervals: workoutSettingsState[]) => void;
-  updateCurrentInterval: (time: number, status: workoutTimerStatus) => void;
+  updateCurrentInterval: (status: workoutTimerStatus, time?: number) => void;
   setGlobalTimer: () => void;
-  globalTimerCountDown: () => void;
+  globalTimerCountDown: (seconds?: number) => void;
   currentTimerTimeUpdate: (seconds: number) => void;
 }
 
@@ -43,13 +43,12 @@ export const useWorkoutTimerStore = create<WorkoutTimerStore>()((set) => ({
           interval.backgroundColor ?? workoutTimerBackground["REST"],
       },
     })),
-  updateCurrentInterval: (time, status) =>
+  updateCurrentInterval: (status) =>
     set((state) =>
       state.currentInterval !== null
         ? {
             currentInterval: {
               ...state.currentInterval,
-              time: time,
               status: status,
             },
           }
@@ -78,7 +77,7 @@ export const useWorkoutTimerStore = create<WorkoutTimerStore>()((set) => ({
             item: state.workRestIntervals[state.currentInterval.index + 1],
             time: state.workRestIntervals[state.currentInterval.index + 1]
               .value,
-            status: workoutTimerStatus.RUNNING,
+            status: state.currentInterval.status,
             backgroundColor:
               state.workRestIntervals[state.currentInterval.index + 1]
                 .backgroundColor ?? workoutTimerBackground["REST"],
@@ -110,11 +109,11 @@ export const useWorkoutTimerStore = create<WorkoutTimerStore>()((set) => ({
         ),
       },
     })),
-  globalTimerCountDown: () =>
+  globalTimerCountDown: (seconds) =>
     set((state) => ({
       globalTimer: {
-        total: state.globalTimer.total,
-        timer: state.globalTimer?.timer?.subtract(1, "second"),
+        total: state.globalTimer.total ,
+        timer: state.globalTimer?.timer?.subtract(seconds ?? 1, "second"),
       },
     })),
 }));

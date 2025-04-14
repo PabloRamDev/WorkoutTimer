@@ -10,9 +10,9 @@ export default function IntervalListComponent() {
   const intervalListRef = useRef<FlatList<workoutSettingsState>>(null);
 
   useEffect(() => {
-    if (currentInterval && currentInterval?.index != workRestIntervals.length + 1) {
+    if (currentInterval && currentInterval?.index < workRestIntervals.length + 1) {
       intervalListRef.current?.scrollToIndex({
-        index: currentInterval.index,
+        index: currentInterval.index ?? 1,
       });
     }
     return () => {};
@@ -24,6 +24,9 @@ export default function IntervalListComponent() {
       contentContainerStyle={intervalListStyles.container}
       keyExtractor={(item, index) => index.toString()}
       data={workRestIntervals}
+      getItemLayout={(data, index) => (
+        {length: 40, offset: 40 * index, index}
+      )}
       renderItem={(item) => (
         <IntervalListItem
           index={item.index}
