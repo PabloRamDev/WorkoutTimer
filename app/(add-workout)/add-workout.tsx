@@ -30,8 +30,12 @@ export default function AddWorkout() {
   }
 
   const saveWorkout = async (settings: workoutSettingsState[], name: string) => {
-    console.log(settings)
-    await createWorkout(settings, text).then(() => router.push("/(workouts)/workouts"));
+    try{
+      await createWorkout(settings, text).then(() => router.push("/(workouts)/workouts"));
+    }
+    catch (e){
+      console.log(e)
+    }
   }
 
   return (
