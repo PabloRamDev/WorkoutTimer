@@ -51,7 +51,7 @@ export default function AddWorkout() {
             gap: 10,
           }}
         >
-          <BackButton color="#E6FD54" alert={{title: "Exit without saving", message: "Are you sure leaving without saving?", ok: {text: "Ok", callback: alertCallback}, cancel: {text: "Cancel"}}}/>
+          <BackButton color="#E6FD54" {...text !== "" ? {alert: {title: "Exit without saving", message: "Are you sure leaving without saving?", ok: {text: "Ok", callback: alertCallback}, cancel: {text: "Cancel"}}} : {alert:undefined}}/>
           <View style={indexStyles.titleContainer}>
             <Text style={indexStyles.title}>New Workout</Text>
             {/* <Text style={indexStyles.subtitle}> Set up your workout</Text> */}

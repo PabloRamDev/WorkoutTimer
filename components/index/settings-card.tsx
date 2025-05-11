@@ -3,8 +3,6 @@ import { View, Text, StyleSheet, NativeSyntheticEvent, TextInputChangeEventData 
 import { Image, ImageSource } from 'expo-image'
 import NumberInput from './number-input'
 import { settingsCardProps } from '@/types/settings-card'
-import { useWorkoutSettingsStore } from '@/state/workout-settings-store'
-
 
 export default function SettingsCard(props : settingsCardProps) {
 
@@ -37,7 +35,8 @@ const settingsCardStyle = StyleSheet.create({
     textSection: {
         width: "60%",
         flexDirection: "row",
-        gap: 8,
+        alignItems: "center",
+        gap: 10,
     },
     title: {
         flex: 1,
@@ -47,8 +46,8 @@ const settingsCardStyle = StyleSheet.create({
         textTransform: "uppercase",
     },
     icon:{
-        width: 40,
-        height: 40
+        width: 36,
+        height: 36
     }
 
 })

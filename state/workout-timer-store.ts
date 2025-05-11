@@ -19,19 +19,24 @@ interface WorkoutTimerStore {
     total: Duration;
     timer: Duration;
   };
+  elapsedTime: number;
   setCurrentInterval: (interval: workoutSettingsState, index: number) => void;
   setWorkRestIntervals: (intervals: workoutSettingsState[]) => void;
   updateCurrentInterval: (status: workoutTimerStatus, time?: number) => void;
   setGlobalTimer: () => void;
   globalTimerCountDown: (seconds?: number) => void;
   currentTimerTimeUpdate: (seconds: number) => void;
+  setElapsedTime: (number: number) => void;
 }
 
 export const useWorkoutTimerStore = create<WorkoutTimerStore>()((set) => ({
   currentInterval: null,
   workRestIntervals: [],
   globalTimer: { total: dayjs.duration(0, "seconds"), timer: dayjs.duration(0, "seconds") },
-
+  elapsedTime: 0,
+  setElapsedTime: (seconds: number) => 
+    set(state => ({elapsedTime: state.elapsedTime += seconds}))
+  ,
   setCurrentInterval: (interval, index) =>
     set((state) => ({
       currentInterval: {

@@ -17,7 +17,7 @@ type alertProps = {
 type backButtonProps = {
     color?: string
     text?: boolean,
-    alert?: alertProps,
+    alert?: alertProps | undefined,
     toHome?: boolean
 }
 export default function BackButton({color, text, alert, toHome}: backButtonProps) {
@@ -27,7 +27,6 @@ export default function BackButton({color, text, alert, toHome}: backButtonProps
         Alert.alert(props.title, props.message, [
             {
               text: props.cancel.text,
-              onPress: () => console.log("hola"),
               style: 'cancel',
             },
             {text: props.ok.text, onPress: () => (
