@@ -1,8 +1,8 @@
 {
-  "id": "684225a2-8361-4181-aa5d-c867593699c3",
-  "prevId": "a2439d2b-a4f3-4b5e-a5a5-0bcf173e896e",
   "version": "6",
   "dialect": "sqlite",
+  "id": "785e32bb-b8c0-4b48-bd59-9020476ad513",
+  "prevId": "684225a2-8361-4181-aa5d-c867593699c3",
   "tables": {
     "settings": {
       "name": "settings",
@@ -93,28 +93,28 @@
         "workoutValues_workout_id_workouts_id_fk": {
           "name": "workoutValues_workout_id_workouts_id_fk",
           "tableFrom": "workoutValues",
+          "tableTo": "workouts",
           "columnsFrom": [
             "workout_id"
           ],
-          "tableTo": "workouts",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "workoutValues_setting_id_settings_id_fk": {
           "name": "workoutValues_setting_id_settings_id_fk",
           "tableFrom": "workoutValues",
+          "tableTo": "settings",
           "columnsFrom": [
             "setting_id"
           ],
-          "tableTo": "settings",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -137,6 +137,14 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "default": 0
         },
         "created_at": {
           "name": "created_at",
@@ -165,9 +173,9 @@
   "views": {},
   "enums": {},
   "_meta": {
-    "columns": {},
     "schemas": {},
-    "tables": {}
+    "tables": {},
+    "columns": {}
   },
   "internal": {
     "indexes": {}

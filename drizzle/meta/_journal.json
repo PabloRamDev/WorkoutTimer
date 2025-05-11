@@ -29,6 +29,13 @@
       "when": 1738966400259,
       "tag": "0003_seed-workoutSettings",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1746973502413,
+      "tag": "0004_lazy_jane_foster",
+      "breakpoints": true
     }
   ]
 }

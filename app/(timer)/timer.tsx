@@ -65,7 +65,7 @@ export default function Timer() {
           currentInterval.time > 0 &&
           currentInterval.time <= 4 
         ) {
-          vibrate();
+          // vibrate();
           playAudio(clockBeepPlayer);
         }
       } 

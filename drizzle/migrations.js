@@ -1,9 +1,11 @@
+// This file is required for Expo/React Native SQLite migrations - https://orm.drizzle.team/quick-sqlite/expo
+
 import journal from './meta/_journal.json';
 import m0000 from './0000_odd_sabra.sql';
 import m0001 from './0001_seed-workouts.sql';
 import m0002 from './0002_seed-workoutValues.sql';
 import m0003 from './0003_seed-workoutSettings.sql';
-import m0004 from './0004_add-isActive-workout.sql';
+import m0004 from './0004_lazy_jane_foster.sql';
 
   export default {
     journal,
