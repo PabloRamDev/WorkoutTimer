@@ -11,11 +11,13 @@ import { useWorkoutSettings } from "@/hooks/use-workout-settings";
 import { useSQLiteContext } from "expo-sqlite";
 import { useDrizzleStudio } from "expo-drizzle-studio-plugin";
 import { StatusBar } from "expo-status-bar";
+import { useRouteInfo } from "expo-router/build/hooks";
 
 export default function Index() {
-
   const router = useRouter();
-  const { isUpdated, currentWorkoutId, workoutName } = useWorkoutSettingsStore();
+  const routeInfo = useRouteInfo();
+  const { isUpdated, currentWorkoutId, workoutName } =
+    useWorkoutSettingsStore();
   const { getWorkoutValues } = useWorkoutSettings();
   const db = useSQLiteContext();
   useDrizzleStudio(db);
@@ -23,33 +25,32 @@ export default function Index() {
   useEffect(() => {
     getWorkoutValues();
 
-     const onBackPress = () => {
-    Alert.alert(
-      'Exit App',
-      'Do you want to exit?',
-      [
-        {
-          text: 'Cancel',
-          onPress: () => {
-            // Do nothing
-          },
-          style: 'cancel',
-        },
-        { text: 'YES', onPress: () => BackHandler.exitApp() },
-      ],
-      { cancelable: false }
+    const onBackPress = () => {
+      if (routeInfo.pathname === "/") {
+        Alert.alert(
+          "Exit App",
+          "Do you want to exit?",
+          [
+            {
+              text: "Cancel",
+              onPress: () => {},
+              style: "cancel",
+            },
+            { text: "YES", onPress: () => BackHandler.exitApp() },
+          ],
+          { cancelable: false }
+        );
+        return true;
+      }
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      onBackPress
     );
 
-    return true;
-  };
-
-  const backHandler = BackHandler.addEventListener(
-    'hardwareBackPress',
-    onBackPress
-  );
-
-  return () => backHandler.remove();
-  }, []);
+    return () => backHandler.remove();
+  }, [routeInfo]);
 
   return (
     <SafeAreaView style={indexStyles.safeArea}>
