@@ -7,16 +7,16 @@ import AddWorkoutButton from "@/components/add-workout/add-workout-button";
 import WorkoutSaveModal from "@/components/add-workout/workout-save-modal";
 import { useState } from "react";
 import { useWorkoutSettings } from "@/hooks/use-workout-settings";
-import { createWorkout } from "@/db/mutations";
+import { createWorkout, updateWorkout } from "@/db/mutations";
 import { useRouter } from "expo-router";
 import { workoutSettingsState } from "@/types/settings-card";
 
-export default function AddWorkout() {
+export default function EditWorkout() {
 
-  const { getWorkoutValues} = useWorkoutSettings();
-  const {settings} = useWorkoutSettingsStore();
+  const { getWorkoutValues } = useWorkoutSettings();
+  const {settings, currentWorkoutId, workoutName } = useWorkoutSettingsStore();
   const [isVisible, setIsVisible] = useState<boolean>(false)
-  const [text, onChangeText] = useState<string>("");
+  const [text, onChangeText] = useState<string>(workoutName);
 
   const router = useRouter();
 
@@ -26,16 +26,11 @@ export default function AddWorkout() {
 
   const alertCallback = () => {
       getWorkoutValues()
-      router.back()
+      router.push("/workouts")
   }
 
-  const saveWorkout = async (settings: workoutSettingsState[], name: string) => {
-    try{
-      await createWorkout(settings, text).then(() => router.push("/(workouts)/workouts"));
-    }
-    catch (e){
-      console.log(e)
-    }
+  const saveWorkout = async (settings: workoutSettingsState[], id: number, workoutName: string) => {
+    await updateWorkout(settings, id, workoutName).then(() => router.push("/workouts"));
   }
 
   return (
@@ -51,9 +46,9 @@ export default function AddWorkout() {
             gap: 10,
           }}
         >
-          <BackButton color="#E6FD54" {...text !== "" ? {alert: {title: "Exit without saving", message: "Are you sure leaving without saving?", ok: {text: "Ok", callback: alertCallback}, cancel: {text: "Cancel"}}} : {alert:undefined}}/>
+          <BackButton color="#E6FD54" alert={text !== workoutName ? {title: "Exit without saving", message: "Are you sure leaving without saving?", ok: {text: "Ok", callback: alertCallback}, cancel: {text: "Cancel"}} : undefined}/>
           <View style={indexStyles.titleContainer}>
-            <Text style={indexStyles.title}>New Workout</Text>
+            <Text style={indexStyles.title}>Edit Workout</Text>
             {/* <Text style={indexStyles.subtitle}> Set up your workout</Text> */}
           </View>
         </View>
@@ -76,7 +71,7 @@ export default function AddWorkout() {
           <SettingsCardList />
         </View>
         <View style={indexStyles.mainButtonContainer}>
-          <AddWorkoutButton title="save" callback={() => saveWorkout(settings, text)}/>
+          <AddWorkoutButton title="save" callback={() => saveWorkout(settings, currentWorkoutId, text)}/>
         </View>
       </View>
       <WorkoutSaveModal isVisible={isVisible} onClose={handleClose} title="Confirm" />

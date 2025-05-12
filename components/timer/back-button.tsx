@@ -36,7 +36,7 @@ export default function BackButton({color, text, alert, toHome}: backButtonProps
 
   return (
 
-        <Pressable style={backButtonStyles.mainContainer} onPress={alert ? () => createAlert(alert) : toHome ? () => router.push("/(tabs)") : () => router.back() }>
+        <Pressable style={backButtonStyles.mainContainer} onPress={alert ? () => createAlert(alert) : toHome ? () => router.push("/") : () => router.back() }>
             <MaterialIcons name='arrow-back' size={24} color={color ?? "#1D2126"}/>
             {         text &&<Text style={[backButtonStyles.text, {color: color}]}>
                 Back

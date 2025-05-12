@@ -42,7 +42,7 @@ export default function WorkoutsList() {
               //set current workout Active
               setActivetWorkout(item.id, 1);
               setCurrentWokroutId(item.id);
-              router.push("/(timer)/timer");
+              router.push("/timer");
             }}
 
             onEdit={async () => {
@@ -50,7 +50,7 @@ export default function WorkoutsList() {
               setSettings(item.settings)
               //add setings
               setWorkoutName(item.name)
-              router.push("/(add-workout)/edit-workout");
+              router.push("/edit-workout");
 
             }}
 

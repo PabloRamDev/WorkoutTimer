@@ -1,4 +1,4 @@
-import { Text, View, SafeAreaView } from "react-native";
+import { Text, View, SafeAreaView, BackHandler, Alert } from "react-native";
 import { StyleSheet } from "react-native";
 import SettingsCardList from "@/components/index/settings-card-list";
 import MainActionButton from "@/components/index/main-action-button";
@@ -22,6 +22,33 @@ export default function Index() {
 
   useEffect(() => {
     getWorkoutValues();
+
+     const onBackPress = () => {
+    Alert.alert(
+      'Exit App',
+      'Do you want to exit?',
+      [
+        {
+          text: 'Cancel',
+          onPress: () => {
+            // Do nothing
+          },
+          style: 'cancel',
+        },
+        { text: 'YES', onPress: () => BackHandler.exitApp() },
+      ],
+      { cancelable: false }
+    );
+
+    return true;
+  };
+
+  const backHandler = BackHandler.addEventListener(
+    'hardwareBackPress',
+    onBackPress
+  );
+
+  return () => backHandler.remove();
   }, []);
 
   return (
@@ -43,13 +70,13 @@ export default function Index() {
           <View style={{ flexDirection: "row", gap: 8, width: "auto" }}>
             <IconPressable
               icon="add-circle-outline"
-              onPress={() => router.push("/(add-workout)/add-workout")}
+              onPress={() => router.push("/add-workout")}
               size={28}
             />
 
             <IconPressable
               icon="library-books"
-              onPress={() => router.push("/(workouts)/workouts")}
+              onPress={() => router.push("/workouts")}
               size={28}
             />
           </View>

@@ -24,11 +24,14 @@ function RootLayoutNavigation() {
         <Stack>
           <Stack.Screen
             name="index"
-            options={{ headerShown: false, animation: "default" }}
+            options={{ headerShown: false, animation: "default"}}
+            
+            
           />
           <Stack.Screen name="timer" options={{ headerShown: false }} />
-          {/* <Stack.Screen name="(add-workout)" options={{ headerShown: false }} />
-          <Stack.Screen name="(workouts)" options={{ headerShown: false }} /> */}
+          <Stack.Screen name="add-workout" options={{ headerShown: false }} />
+          <Stack.Screen name="edit-workout" options={{ headerShown: false }} />
+          <Stack.Screen name="workouts" options={{ headerShown: false }}/>
         </Stack>
         
 
