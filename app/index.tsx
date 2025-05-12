@@ -10,6 +10,7 @@ import { Link, useRouter } from "expo-router";
 import { useWorkoutSettings } from "@/hooks/use-workout-settings";
 import { useSQLiteContext } from "expo-sqlite";
 import { useDrizzleStudio } from "expo-drizzle-studio-plugin";
+import { StatusBar } from "expo-status-bar";
 
 export default function Index() {
 
@@ -61,6 +62,7 @@ export default function Index() {
           <MainActionButton title="start" icon="bolt" />
         </View>
       </View>
+      <StatusBar style="light" />
     </SafeAreaView>
   );
 }

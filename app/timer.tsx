@@ -17,6 +17,7 @@ import { useSQLiteContext } from "expo-sqlite";
 import { drizzle, useLiveQuery } from "drizzle-orm/expo-sqlite";
 import * as schema from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { StatusBar } from "expo-status-bar";
 
 export default function Timer() {
   const {
@@ -113,6 +114,7 @@ export default function Timer() {
           <TimerActionButton />
         </View>
       </View>
+          <StatusBar style="dark" />
     </SafeAreaView>
   );
 }

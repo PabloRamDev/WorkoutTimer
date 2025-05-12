@@ -27,6 +27,14 @@ export const workoutValues = sqliteTable("workoutValues", {
     value: integer("value").notNull()
 });
 
+export const workoutHistory = sqliteTable("workoutHistory", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  workoutId: integer("workout_id").notNull()
+  .references(() => workouts.id),
+  totalTime: text("total_time").notNull(),
+  dateTime: text("dateTime").notNull()
+});
+
 // Export Interfaces in your app
 export type settings = typeof settings.$inferSelect;
 export type workout = typeof workouts.$inferSelect;

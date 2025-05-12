@@ -10,13 +10,9 @@ export default function Workouts() {
 
   const [isVisible, setIsVisible] = useState<boolean>(false);
 
-
-
   const handleClose = () => {
     setIsVisible(false);
   };
-
-
 
   return (
     <SafeAreaView style={indexStyles.safeArea}>

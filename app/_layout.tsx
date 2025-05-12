@@ -5,6 +5,7 @@ import { StatusBar } from "expo-status-bar";
 import { SQLiteProvider} from "expo-sqlite";
 import useLoadAssets from "@/hooks/use-load-assets";
 import { DATABASE_NAME } from "@/db/client";
+import { useRoute } from "@react-navigation/native";
 
 export default function RootLayout() {
   const { isLoaded } = useLoadAssets();
@@ -22,14 +23,15 @@ function RootLayoutNavigation() {
       >
         <Stack>
           <Stack.Screen
-            name="(tabs)"
+            name="index"
             options={{ headerShown: false, animation: "default" }}
           />
-          <Stack.Screen name="(timer)" options={{ headerShown: false }} />
-          <Stack.Screen name="(add-workout)" options={{ headerShown: false }} />
-          <Stack.Screen name="(workouts)" options={{ headerShown: false }} />
+          <Stack.Screen name="timer" options={{ headerShown: false }} />
+          {/* <Stack.Screen name="(add-workout)" options={{ headerShown: false }} />
+          <Stack.Screen name="(workouts)" options={{ headerShown: false }} /> */}
         </Stack>
-        <StatusBar style="light" />
+        
+
       </SQLiteProvider>
     </Suspense>
   );
