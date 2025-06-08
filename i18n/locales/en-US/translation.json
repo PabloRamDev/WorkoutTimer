@@ -1,0 +1,38 @@
+{
+  "home": {
+    "title": "the workout timer",
+    "baseWorkout": "default workout",
+    "start": "start",
+    "intervals": "intervals"
+  },
+  "workoutSettings":
+  {
+    "preparation": "preparation",
+    "work": "work",
+    "rest": "rest",
+    "cycles": "cycles",
+    "sets": "sets",
+    "restBetweenSets": "rest between sets",
+    "seconds": "seconds",
+    "set": "set",
+    "cycle": "cycle"
+  },
+  "features": {
+    "routes": {
+      "newWorkout": {
+        "title": "new workout",
+        "subtitle": "Workout Name",
+        "placeholder": "My Awesome Workout",
+        "subtitle2": "Workout Settings",
+        "save": "save"
+      },
+      "myWorkouts": {
+        "title": "my workout"
+      }
+    }
+  },
+    "common":
+  {
+    "back": "back"
+  }
+}

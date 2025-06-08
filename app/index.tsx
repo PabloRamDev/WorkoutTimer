@@ -6,21 +6,24 @@ import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 import { useEffect } from "react";
 import RestoreWorkoutButton from "@/components/index/restore-workout-button";
 import IconPressable from "@/components/index/icon-pressable";
-import { Link, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { useWorkoutSettings } from "@/hooks/use-workout-settings";
 import { useSQLiteContext } from "expo-sqlite";
 import { useDrizzleStudio } from "expo-drizzle-studio-plugin";
 import { StatusBar } from "expo-status-bar";
 import { useRouteInfo } from "expo-router/build/hooks";
+import { useTranslation } from "react-i18next";
 
 export default function Index() {
   const router = useRouter();
   const routeInfo = useRouteInfo();
-  const { isUpdated, currentWorkoutId, workoutName } =
+  const { isUpdated, workoutName } =
     useWorkoutSettingsStore();
   const { getWorkoutValues } = useWorkoutSettings();
   const db = useSQLiteContext();
   useDrizzleStudio(db);
+
+  const { i18n, t } = useTranslation();
 
   useEffect(() => {
     getWorkoutValues();
@@ -65,7 +68,7 @@ export default function Index() {
           }}
         >
           <View style={indexStyles.titleContainer}>
-            <Text style={indexStyles.title}>The Workout Timer</Text>
+            <Text style={indexStyles.title}>{t("home.title")}</Text>
             <Text style={indexStyles.subtitle}>{workoutName}</Text>
           </View>
           <View style={{ flexDirection: "row", gap: 8, width: "auto" }}>
@@ -87,7 +90,7 @@ export default function Index() {
         </View>
         <View style={indexStyles.mainButtonContainer}>
           {isUpdated && <RestoreWorkoutButton />}
-          <MainActionButton title="start" icon="bolt" />
+          <MainActionButton title={t("home.start")} icon="bolt" />
         </View>
       </View>
       <StatusBar style="light" />

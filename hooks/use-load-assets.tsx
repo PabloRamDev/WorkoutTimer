@@ -3,7 +3,7 @@ import migrations from "@/drizzle/migrations";
 import { useMigrations } from "drizzle-orm/expo-sqlite/migrator";
 import { useFonts } from "@expo-google-fonts/russo-one";
 import * as SplashScreen from "expo-splash-screen";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 SplashScreen.preventAutoHideAsync();
 

@@ -1,11 +1,12 @@
 import React, { Suspense } from "react";
 import { ActivityIndicator } from "react-native";
 import { Stack } from "expo-router";
-import { StatusBar } from "expo-status-bar";
 import { SQLiteProvider} from "expo-sqlite";
 import useLoadAssets from "@/hooks/use-load-assets";
 import { DATABASE_NAME } from "@/db/client";
-import { useRoute } from "@react-navigation/native";
+import "@/i18n";
+
+
 
 export default function RootLayout() {
   const { isLoaded } = useLoadAssets();
