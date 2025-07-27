@@ -1,0 +1,38 @@
+{
+  "home": {
+    "title": "the workout timer",
+    "baseWorkout": "rutina predeterminada",
+    "start": "comenzar",
+    "intervals": "intervalos"
+  },
+  "workoutSettings":
+  {
+    "preparation": "preparación",
+    "work": "entrenamiento",
+    "rest": "descanso",
+    "cycles": "ciclos",
+    "sets": "series",
+    "restBetweenSets": "descanso entre series",
+    "seconds": "segundos",
+    "set": "serie",
+    "cycle": "ciclo"
+  },
+  "features": {
+    "routes": {
+      "newWorkout": {
+        "title": "nueva rutina",
+        "subtitle": "nombre de la rutina",
+        "placeholder": "Rutina Diaria",
+        "subtitle2": "configuración de rutina",
+        "save": "guardar"
+      },
+      "myWorkouts": {
+        "title": "Mis rutinas"
+      }
+    }
+  },
+  "common":
+  {
+    "back": "atrás"
+  }
+}
