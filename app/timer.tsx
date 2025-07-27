@@ -7,16 +7,10 @@ import IntervalListComponent from "@/components/timer/interval-list-component";
 import TimerActionButton from "@/components/timer/timer-action-button";
 import TimerComponent from "@/components/timer/timer-component";
 import TimerIntervalName from "@/components/timer/timer-interval-name";
-import TotalTimeComponent from "@/components/timer/total-time-component";
 import { useWorkoutTimerStore } from "@/state/workout-timer-store";
 import { workoutTimerStatus } from "@/types/workout-timer";
 import useIntervalTimer from "@/hooks/use-interval-timer";
 import { useAudioPlayer } from "expo-audio";
-import dayjs from "dayjs";
-import { useSQLiteContext } from "expo-sqlite";
-import { drizzle, useLiveQuery } from "drizzle-orm/expo-sqlite";
-import * as schema from "@/db/schema";
-import { eq } from "drizzle-orm";
 import { StatusBar } from "expo-status-bar";
 
 export default function Timer() {
@@ -24,11 +18,10 @@ export default function Timer() {
     currentInterval,
     currentTimerTimeUpdate,
     globalTimerCountDown,
-    globalTimer
+    globalTimer,
   } = useWorkoutTimerStore();
-  
 
-  const [elapsedTime, setElapsedTime ] = useState<number>(0);
+  const [elapsedTime, setElapsedTime] = useState<number>(0);
 
   const vibrate = () => {
     Vibration.vibrate();
@@ -48,28 +41,34 @@ export default function Timer() {
   const refereeWhistlePlayer = useAudioPlayer(refereeWhistleSoundFx);
 
   useIntervalTimer({
-    intervalMs: 1000, // 1-second interval
-    isActive: (currentInterval?.status === workoutTimerStatus.RUNNING) && currentInterval?.item?.id !== 7,
+    intervalMs: 1000,
+    isActive:
+      currentInterval?.status === workoutTimerStatus.RUNNING &&
+      currentInterval?.item?.id !== 7,
     onTick: () => {
-      if (currentInterval && currentInterval.time !== undefined) {
-  
-        if (currentInterval.item?.id === 2 && currentInterval.time - 1 === 0) {
-          playAudio(boxingBellPlayer)
-        } else if (
-          currentInterval.time - 1 === 0 && (
-          currentInterval.item?.id === 1 ||
-          currentInterval.item?.id === 3)
-        ) {
-          playAudio(refereeWhistlePlayer)
+        switch (currentInterval && currentInterval?.time - 1) {
+          case 0:
+            if (
+              currentInterval?.item?.id === 1 ||
+              currentInterval?.item?.id === 3
+            ) {
+              playAudio(refereeWhistlePlayer);
+            } else {
+              playAudio(boxingBellPlayer);
+            }
+            break;
+          case 1:
+            playAudio(clockBeepPlayer);
+             break;
+          case 2:
+            playAudio(clockBeepPlayer);
+             break;
+          case 3:
+            playAudio(clockBeepPlayer);
+            break;
+          case 4:
+            if(currentInterval?.item?.id === 1) playAudio(clockBeepPlayer); break;
         }
-        else if (
-          currentInterval.time > 0 &&
-          currentInterval.time <= 4 
-        ) {
-          // vibrate();
-          playAudio(clockBeepPlayer);
-        }
-      } 
       globalTimerCountDown();
       currentTimerTimeUpdate(-1);
       setElapsedTime(elapsedTime + 1);
@@ -89,13 +88,17 @@ export default function Timer() {
           // { backgroundColor: currentInterval?.backgroundColor },
         ]}
       >
-        <View style={{width: "100%", flexDirection: "column", alignItems: "flex-start"}}>
-                <BackButton text={true} />
-    
-                </View>
+        <View
+          style={{
+            width: "100%",
+            flexDirection: "column",
+            alignItems: "flex-start",
+          }}
+        >
+          <BackButton text={true} />
+        </View>
 
         <View style={timerStyles.timerContainer}>
-
           {/* <TotalTimeComponent /> */}
           {currentInterval && currentInterval?.item !== null ? (
             <>
@@ -114,7 +117,7 @@ export default function Timer() {
           <TimerActionButton />
         </View>
       </View>
-          <StatusBar style="dark" />
+      <StatusBar style="dark" />
     </SafeAreaView>
   );
 }
@@ -135,7 +138,7 @@ const timerStyles = StyleSheet.create({
     paddingTop: 32,
     height: "100%",
     flexDirection: "column",
-    flexWrap: "wrap"
+    flexWrap: "wrap",
   },
   mainContainer: {
     flex: 1,
@@ -148,7 +151,7 @@ const timerStyles = StyleSheet.create({
     gap: 8,
   },
   titleContainer: {
-    flex:1,
+    flex: 1,
     justifyContent: "flex-start",
     alignItems: "flex-start",
   },
