@@ -12,16 +12,18 @@ import {
   settingsCardProps,
   workoutSettingValueEnum,
 } from "@/types/settings-card";
+import { useTranslation } from "react-i18next";
 
 export default function SettingsCard(props: settingsCardProps) {
   const { id, icon, title, value, valueType } = props;
+    const { i18n, t } = useTranslation();
 
   return (
     <View style={settingsCardStyle.mainContainer}>
       <View style={settingsCardStyle.contentSection}>
         <Image source={icon} style={settingsCardStyle.icon} />
         <View style={settingsCardStyle.textSection}>
-          <Text style={settingsCardStyle.title}>{title}</Text>
+          <Text style={settingsCardStyle.title}>{t(title)}</Text>
         </View>
       </View>
 
