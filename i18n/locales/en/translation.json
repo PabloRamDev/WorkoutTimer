@@ -3,7 +3,11 @@
     "title": "the workout timer",
     "default workout": "default workout",
     "start": "start",
-    "intervals": "intervals"
+    "intervals": "intervals",
+    "exit" : "Exit app",
+    "exit subtitle": "Do you want to exit?",
+    "cancel" : "Cancel",
+    "yes" : "Yes"
   },
   "workoutSettings":
   {

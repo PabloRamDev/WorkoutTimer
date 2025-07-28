@@ -14,8 +14,6 @@ const initI18n = async () => {
 
     const locale = Localization.getLocales();
 
-    console.log(locale)
-
   i18n.use(initReactI18next).init({
     compatibilityJSON: "v4",
     resources,

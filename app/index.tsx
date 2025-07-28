@@ -31,15 +31,15 @@ export default function Index() {
     const onBackPress = () => {
       if (routeInfo.pathname === "/") {
         Alert.alert(
-          "Exit App",
-          "Do you want to exit?",
+          t("home.exit"),
+          t("home.exit subtitle"),
           [
             {
-              text: "Cancel",
+              text: t("home.cancel"),
               onPress: () => {},
               style: "cancel",
             },
-            { text: "YES", onPress: () => BackHandler.exitApp() },
+            { text: t("home.yes"), onPress: () => BackHandler.exitApp() },
           ],
           { cancelable: false }
         );
@@ -55,6 +55,7 @@ export default function Index() {
     return () => backHandler.remove();
   }, [routeInfo]);
 
+  console.log(workoutName)
   return (
     <SafeAreaView style={indexStyles.safeArea}>
       <View style={indexStyles.mainContainer}>
@@ -69,7 +70,7 @@ export default function Index() {
         >
           <View style={indexStyles.titleContainer}>
             <Text style={indexStyles.title}>{t("home.title")}</Text>
-            <Text style={indexStyles.subtitle}>{t(`home.${workoutName.toLowerCase()}`)}</Text>
+            <Text style={indexStyles.subtitle}>{t(workoutName == "Default Workout" ? `home.${workoutName.toLowerCase()}` : workoutName)}</Text>
           </View>
           <View style={{ flexDirection: "row", gap: 8, width: "auto" }}>
             <IconPressable
