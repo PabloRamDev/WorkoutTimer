@@ -35,7 +35,7 @@ export default function RestoreWorkoutButton() {
       }
 
       setSettings(workoutSettings.filter(value => value.id !== 7));
-      setWorkoutName("Set up your workout")
+      setWorkoutName("Default workout")
       setCurrentWokroutId(1)
       setIsUpdated(false);
     };

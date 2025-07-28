@@ -23,7 +23,7 @@ export default function Index() {
   const db = useSQLiteContext();
   useDrizzleStudio(db);
 
-  const { i18n, t } = useTranslation();
+  const { t } = useTranslation();
 
   useEffect(() => {
     getWorkoutValues();
