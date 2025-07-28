@@ -4,10 +4,12 @@ import { View, ScrollView, Text, StyleSheet } from "react-native";
 import IntervalListItem from "./interval-list-item";
 import { FlatList } from "react-native";
 import { workoutSettingsState } from "@/types/settings-card";
+import { useTranslation } from "react-i18next";
 
 export default function IntervalListComponent() {
   const { currentInterval, workRestIntervals } = useWorkoutTimerStore();
   const intervalListRef = useRef<FlatList<workoutSettingsState>>(null);
+  const {t} = useTranslation(); 
 
   useEffect(() => {
     if (currentInterval && currentInterval?.index < workRestIntervals.length + 1) {
@@ -30,7 +32,7 @@ export default function IntervalListComponent() {
       renderItem={(item) => (
         <IntervalListItem
           index={item.index}
-          title={item.item.title}
+          title={t(`workoutSettings.${item.item.title.toLowerCase()}`)}
           isActive={item.index === currentInterval?.index}
         />
       )}

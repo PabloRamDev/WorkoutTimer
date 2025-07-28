@@ -19,7 +19,8 @@
     "restBetweenSets": "rest between sets",
     "seconds": "seconds",
     "set": "set",
-    "cycle": "cycle"
+    "cycle": "cycle",
+    "finish": "finish"
   },
   "features": {
     "routes": {

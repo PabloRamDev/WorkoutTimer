@@ -12,6 +12,7 @@ import { workoutTimerStatus } from "@/types/workout-timer";
 import useIntervalTimer from "@/hooks/use-interval-timer";
 import { useAudioPlayer } from "expo-audio";
 import { StatusBar } from "expo-status-bar";
+import { useTranslation } from "react-i18next";
 
 export default function Timer() {
   const {
@@ -20,6 +21,8 @@ export default function Timer() {
     globalTimerCountDown,
     globalTimer,
   } = useWorkoutTimerStore();
+
+  const {t} = useTranslation();
 
   const [elapsedTime, setElapsedTime] = useState<number>(0);
 
@@ -104,7 +107,7 @@ export default function Timer() {
             <>
               <TimerComponent time={currentInterval.time} />
               <TimerIntervalName
-                title={currentInterval.item.title}
+                title={t(`workoutSettings.${currentInterval.item.title.toLowerCase()}`)}
                 icon={currentInterval.item.iconDark as ImageSource}
               />
             </>

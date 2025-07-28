@@ -2,6 +2,7 @@ import React from 'react'
 import { Pressable, View, Text, StyleSheet, Alert } from 'react-native'
 import { router } from 'expo-router'
 import { MaterialIcons } from '@expo/vector-icons'
+import { useTranslation } from 'react-i18next'
 
 type alertProps = {
     title: string,
@@ -23,6 +24,7 @@ type backButtonProps = {
 export default function BackButton({color, text, alert, toHome}: backButtonProps) {
 
     
+    const {t} = useTranslation();
     const createAlert = (props: alertProps) => {
         Alert.alert(props.title, props.message, [
             {
@@ -38,8 +40,8 @@ export default function BackButton({color, text, alert, toHome}: backButtonProps
 
         <Pressable style={backButtonStyles.mainContainer} onPress={alert ? () => createAlert(alert) : toHome ? () => router.push("/") : () => router.back() }>
             <MaterialIcons name='arrow-back' size={24} color={color ?? "#1D2126"}/>
-            {         text &&<Text style={[backButtonStyles.text, {color: color}]}>
-                Back
+            {text && <Text style={[backButtonStyles.text, {color: color}]}>
+             {t(`common.back`)}
             </Text>}
    
         </Pressable>
