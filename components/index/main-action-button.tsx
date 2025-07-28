@@ -1,4 +1,4 @@
-import React, { PropsWithChildren, useMemo } from "react";
+import React, { PropsWithChildren, useMemo, useTransition } from "react";
 import { Pressable, StyleSheet, View, Text } from "react-native";
 import { Link, router } from "expo-router";
 import { MaterialIcons } from "@expo/vector-icons";
@@ -14,6 +14,7 @@ import { useSQLiteContext } from "expo-sqlite";
 import { drizzle } from "drizzle-orm/expo-sqlite";
 import * as schema from "@/db/schema";
 import { and, eq } from "drizzle-orm";
+import { useTranslation } from "react-i18next";
 
 type mainActionButtonProps = PropsWithChildren<{
   title: string;
@@ -29,6 +30,7 @@ export default function MainActionButton({
     useWorkoutTimerStore();
   const db = useSQLiteContext();
   const drizzleDb = drizzle(db, { schema });
+  const {t} = useTranslation();
 
   const updateDefaultWorkoutValues = async (
     settings: workoutSettingsState[],
@@ -114,7 +116,7 @@ export default function MainActionButton({
           </View>
           <Text style={mainActionButtonStyles.subtitleText}>{`${totalTime} • ${
             cycles && sets ? cycles?.value * sets?.value : ""
-          } intervals ${
+          } ${t("home.intervals")}  ${
             sets?.value !== 1 ? `• ${sets?.value} sets` : ""
           }`}</Text>
         </View>

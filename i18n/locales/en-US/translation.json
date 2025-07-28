@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "the workout timer",
-    "baseWorkout": "default workout",
+    "default workout": "default workout",
     "start": "start",
     "intervals": "intervals"
   },

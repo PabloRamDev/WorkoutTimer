@@ -8,7 +8,6 @@ import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 export default function SettingsCardList() {
 
 
-
   const { settings } = useWorkoutSettingsStore();
   return (
     <ScrollView contentContainerStyle={settingsCardListStyles.container}>

@@ -13,21 +13,44 @@ import {
   workoutSettingValueEnum,
 } from "@/types/settings-card";
 import { useTranslation } from "react-i18next";
+import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry";
 
 export default function SettingsCard(props: settingsCardProps) {
   const { id, icon, title, value, valueType } = props;
-    const { i18n, t } = useTranslation();
+  const { t } = useTranslation();
+  const getUnit = (valueType: string, value: number, title: string) => {
+    if (valueType === workoutSettingValueEnum.TIME) {
+      return t("workoutSettings.seconds");
+    } else {
+      if (value > 1) {
+        return t(`workoutSettings.${title.toLowerCase()}`);
+      } else {
+        return t(
+          `workoutSettings.${title
+            .toLowerCase()
+            .substring(0, title.length - 1)}`
+        );
+      }
+    }
+  };
 
   return (
     <View style={settingsCardStyle.mainContainer}>
       <View style={settingsCardStyle.contentSection}>
         <Image source={icon} style={settingsCardStyle.icon} />
         <View style={settingsCardStyle.textSection}>
-          <Text style={settingsCardStyle.title}>{t(title)}</Text>
+          <Text style={settingsCardStyle.title}>
+            {t(`workoutSettings.${title.toLowerCase()}`)}
+          </Text>
         </View>
       </View>
 
-      <NumberInput id={id} valueType={valueType} title={title}/>
+      <NumberInput
+        id={id}
+        valueType={valueType}
+        title={title}
+        unit={getUnit(valueType, value, title)}
+      />
     </View>
   );
 }

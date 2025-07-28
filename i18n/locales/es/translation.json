@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "the workout timer",
-    "baseWorkout": "rutina predeterminada",
+    "default workout": "rutina predeterminada",
     "start": "comenzar",
     "intervals": "intervalos"
   },
@@ -12,7 +12,7 @@
     "rest": "descanso",
     "cycles": "ciclos",
     "sets": "series",
-    "restBetweenSets": "descanso entre series",
+    "rest between sets": "descanso entre series",
     "seconds": "segundos",
     "set": "serie",
     "cycle": "ciclo"

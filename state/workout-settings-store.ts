@@ -17,7 +17,7 @@ interface WorkoutSettingsStore {
 
 export const useWorkoutSettingsStore = create<WorkoutSettingsStore>()((set) => ({
   settings: workoutSettings.filter(item => item.id !== 7),
-  workoutName: "Set up your workout",
+  workoutName: "Default workout",
   setWorkoutName :(workoutName) => set((state) => ({
     workoutName: workoutName
   })) ,

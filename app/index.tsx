@@ -69,7 +69,7 @@ export default function Index() {
         >
           <View style={indexStyles.titleContainer}>
             <Text style={indexStyles.title}>{t("home.title")}</Text>
-            <Text style={indexStyles.subtitle}>{workoutName}</Text>
+            <Text style={indexStyles.subtitle}>{t(`home.${workoutName.toLowerCase()}`)}</Text>
           </View>
           <View style={{ flexDirection: "row", gap: 8, width: "auto" }}>
             <IconPressable
