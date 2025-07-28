@@ -2,15 +2,14 @@
   "home": {
     "title": "the workout timer",
     "default workout": "rutina predeterminada",
-    "start": "comenzar",
+    "start": "iniciar",
     "intervals": "intervalos",
-    "exit" : "Cerrar app",
+    "exit": "Cerrar app",
     "exit subtitle": "¿Deseas salir de la aplicación?",
-    "cancel" : "Cancelar",
-    "yes" : "Si"
+    "cancel": "Cancelar",
+    "yes": "Si"
   },
-  "workoutSettings":
-  {
+  "workoutSettings": {
     "preparation": "preparación",
     "work": "entrenamiento",
     "rest": "descanso",
@@ -23,21 +22,18 @@
     "finish": "final"
   },
   "features": {
-    "routes": {
-      "newWorkout": {
-        "title": "nueva rutina",
-        "subtitle": "nombre de la rutina",
-        "placeholder": "Rutina Diaria",
-        "subtitle2": "configuración de rutina",
-        "save": "guardar"
-      },
-      "myWorkouts": {
-        "title": "Mis rutinas"
-      }
+    "newWorkout": {
+      "title": "nueva rutina",
+      "subtitle": "nombre de la rutina",
+      "placeholder": "Rutina Diaria",
+      "subtitle2": "configuración de rutina",
+      "save": "guardar"
+    },
+    "myWorkouts": {
+      "title": "Mis rutinas"
     }
   },
-  "common":
-  {
+  "common": {
     "back": "atrás"
   }
 }

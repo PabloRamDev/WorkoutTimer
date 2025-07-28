@@ -5,6 +5,7 @@ import WorkoutSaveModal from "@/components/add-workout/workout-save-modal";
 import { useEffect, useState } from "react";
 import { useWorkoutSettings } from "@/hooks/use-workout-settings";
 import WorkoutsList from "@/components/my-workouts/workouts-list";
+import { useTranslation } from "react-i18next";
 
 export default function Workouts() {
 
@@ -13,6 +14,8 @@ export default function Workouts() {
   const handleClose = () => {
     setIsVisible(false);
   };
+
+  const {t} = useTranslation();
 
   return (
     <SafeAreaView style={indexStyles.safeArea}>
@@ -32,7 +35,7 @@ export default function Workouts() {
             toHome={true}
           />
           <View style={indexStyles.titleContainer}>
-            <Text style={indexStyles.title}>My Workouts</Text>
+            <Text style={indexStyles.title}>{t("features.myWorkouts.title")}</Text>
           </View>
         </View>
         <View style={indexStyles.settingsContainer}>

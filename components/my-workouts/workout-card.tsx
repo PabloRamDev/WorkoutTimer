@@ -12,6 +12,7 @@ import { settingsCardProps } from "@/types/settings-card";
 import { useWorkoutSettingsStore } from "@/state/workout-settings-store";
 import { MaterialIcons } from "@expo/vector-icons";
 import IconPressable from "../index/icon-pressable";
+import { useTranslation } from "react-i18next";
 
 export default function WorkoutCard({
   workoutName,
@@ -26,6 +27,9 @@ export default function WorkoutCard({
   onEdit: () => void;
   onDelete: () => void;
 }) {
+
+  const {t} = useTranslation();
+
   return (
     <View style={settingsCardStyle.mainContainer}>
       <View style={settingsCardStyle.headerSection}>
@@ -56,7 +60,7 @@ export default function WorkoutCard({
             <Text
               key={prop.title + workoutName}
               style={settingsCardStyle.settingText}
-            >{`${prop.title} : ${prop.value}`}</Text>
+            >{`${t(`workoutSettings.${prop.title.toLowerCase()}`)} : ${prop.value}`}</Text>
           );
         })}
       </View>

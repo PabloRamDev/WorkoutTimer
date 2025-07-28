@@ -4,13 +4,12 @@
     "default workout": "default workout",
     "start": "start",
     "intervals": "intervals",
-    "exit" : "Exit app",
+    "exit": "Exit app",
     "exit subtitle": "Do you want to exit?",
-    "cancel" : "Cancel",
-    "yes" : "Yes"
+    "cancel": "Cancel",
+    "yes": "Yes"
   },
-  "workoutSettings":
-  {
+  "workoutSettings": {
     "preparation": "preparation",
     "work": "work",
     "rest": "rest",
@@ -23,21 +22,18 @@
     "finish": "finish"
   },
   "features": {
-    "routes": {
-      "newWorkout": {
-        "title": "new workout",
-        "subtitle": "Workout Name",
-        "placeholder": "My Awesome Workout",
-        "subtitle2": "Workout Settings",
-        "save": "save"
-      },
-      "myWorkouts": {
-        "title": "my workout"
-      }
+    "newWorkout": {
+      "title": "new workout",
+      "subtitle": "Workout Name",
+      "placeholder": "My Awesome Workout",
+      "subtitle2": "Workout Settings",
+      "save": "save"
+    },
+    "myWorkouts": {
+      "title": "my workout"
     }
   },
-    "common":
-  {
+  "common": {
     "back": "back"
   }
 }
