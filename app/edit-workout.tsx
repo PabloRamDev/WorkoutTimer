@@ -10,6 +10,7 @@ import { useWorkoutSettings } from "@/hooks/use-workout-settings";
 import { createWorkout, updateWorkout } from "@/db/mutations";
 import { useRouter } from "expo-router";
 import { workoutSettingsState } from "@/types/settings-card";
+import { useTranslation } from "react-i18next";
 
 export default function EditWorkout() {
 
@@ -17,7 +18,7 @@ export default function EditWorkout() {
   const {settings, currentWorkoutId, workoutName } = useWorkoutSettingsStore();
   const [isVisible, setIsVisible] = useState<boolean>(false)
   const [text, onChangeText] = useState<string>(workoutName);
-
+  const {t} = useTranslation();
   const router = useRouter();
 
   const handleClose = () => {
@@ -48,13 +49,13 @@ export default function EditWorkout() {
         >
           <BackButton color="#E6FD54" alert={text !== workoutName ? {title: "Exit without saving", message: "Are you sure leaving without saving?", ok: {text: "Ok", callback: alertCallback}, cancel: {text: "Cancel"}} : undefined}/>
           <View style={indexStyles.titleContainer}>
-            <Text style={indexStyles.title}>Edit Workout</Text>
+            <Text style={indexStyles.title}>{t("features.editWorkout.title")}</Text>
             {/* <Text style={indexStyles.subtitle}> Set up your workout</Text> */}
           </View>
         </View>
         <View style={indexStyles.inputContainer}>
                 <Text style={indexStyles.label}>
-                    Workout Name
+                    {t("features.editWorkout.subtitle")}
                 </Text>
           <TextInput
             style={indexStyles.textInput}
@@ -66,7 +67,7 @@ export default function EditWorkout() {
           </View>
         <View style={indexStyles.settingsContainer}>
         <Text style={indexStyles.label}>
-                    Workout Settings
+                    {t("features.editWorkout.subtitle2")}
                 </Text>
           <SettingsCardList />
         </View>
