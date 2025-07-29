@@ -28,7 +28,11 @@
       "subtitle": "Nombre de la rutina",
       "placeholder": "Rutina Diaria",
       "subtitle2": "Configuración",
-      "save": "guardar"
+      "save": "guardar",
+      "exit": "Salir sin guardar",
+      "sure": "¿Deseas salir sin guardar?",
+      "ok": "si",
+      "cancel": "no"
     },
     "myWorkouts": {
       "title": "Mis rutinas"

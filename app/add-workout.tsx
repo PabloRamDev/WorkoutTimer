@@ -60,10 +60,10 @@ export default function AddWorkout() {
             {...(text !== ""
               ? {
                   alert: {
-                    title: "Exit without saving",
-                    message: "Are you sure leaving without saving?",
-                    ok: { text: "Ok", callback: alertCallback },
-                    cancel: { text: "Cancel" },
+                    title: t("features.addWorkout.exit"),
+                    message: t("features.addWorkout.sure"),
+                    ok: { text: t("features.addWorkout.ok"), callback: alertCallback },
+                    cancel: { text: t("features.addWorkout.cancel") },
                   },
                 }
               : { alert: undefined })}
