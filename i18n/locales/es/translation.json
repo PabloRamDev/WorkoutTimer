@@ -3,11 +3,12 @@
     "title": "the workout timer",
     "default workout": "rutina predeterminada",
     "start": "iniciar",
-    "intervals": "intervalos",
+    "intervals": "Intervalos",
     "exit": "Cerrar app",
     "exit subtitle": "¿Deseas salir de la aplicación?",
     "cancel": "Cancelar",
-    "yes": "Si"
+    "yes": "Si",
+    "sets": "Series"
   },
   "workoutSettings": {
     "preparation": "preparación",
@@ -22,11 +23,11 @@
     "finish": "final"
   },
   "features": {
-    "newWorkout": {
-      "title": "nueva rutina",
-      "subtitle": "nombre de la rutina",
+    "addWorkout": {
+      "title": "Nueva rutina",
+      "subtitle": "Nombre de la rutina",
       "placeholder": "Rutina Diaria",
-      "subtitle2": "configuración de rutina",
+      "subtitle2": "Configuración",
       "save": "guardar"
     },
     "myWorkouts": {

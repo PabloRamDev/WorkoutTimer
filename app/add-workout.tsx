@@ -10,33 +10,37 @@ import { useWorkoutSettings } from "@/hooks/use-workout-settings";
 import { createWorkout } from "@/db/mutations";
 import { useRouter } from "expo-router";
 import { workoutSettingsState } from "@/types/settings-card";
+import { useTranslation } from "react-i18next";
 
 export default function AddWorkout() {
-
-  const { getWorkoutValues} = useWorkoutSettings();
-  const {settings} = useWorkoutSettingsStore();
-  const [isVisible, setIsVisible] = useState<boolean>(false)
+  const { getWorkoutValues } = useWorkoutSettings();
+  const { settings } = useWorkoutSettingsStore();
+  const [isVisible, setIsVisible] = useState<boolean>(false);
   const [text, onChangeText] = useState<string>("");
+
+  const {t} = useTranslation();
 
   const router = useRouter();
 
   const handleClose = () => {
     setIsVisible(false);
-  }
+  };
 
   const alertCallback = () => {
-      getWorkoutValues()
-      router.back()
-  }
+    getWorkoutValues();
+    router.back();
+  };
 
-  const saveWorkout = async (settings: workoutSettingsState[], name: string) => {
-    try{
+  const saveWorkout = async (
+    settings: workoutSettingsState[],
+    name: string
+  ) => {
+    try {
       await createWorkout(settings, text).then(() => router.push("/workouts"));
+    } catch (e) {
+      console.log(e);
     }
-    catch (e){
-      console.log(e)
-    }
-  }
+  };
 
   return (
     <SafeAreaView style={indexStyles.safeArea}>
@@ -51,35 +55,50 @@ export default function AddWorkout() {
             gap: 10,
           }}
         >
-          <BackButton color="#E6FD54" {...text !== "" ? {alert: {title: "Exit without saving", message: "Are you sure leaving without saving?", ok: {text: "Ok", callback: alertCallback}, cancel: {text: "Cancel"}}} : {alert:undefined}}/>
+          <BackButton
+            color="#E6FD54"
+            {...(text !== ""
+              ? {
+                  alert: {
+                    title: "Exit without saving",
+                    message: "Are you sure leaving without saving?",
+                    ok: { text: "Ok", callback: alertCallback },
+                    cancel: { text: "Cancel" },
+                  },
+                }
+              : { alert: undefined })}
+          />
           <View style={indexStyles.titleContainer}>
-            <Text style={indexStyles.title}>New Workout</Text>
+            <Text style={indexStyles.title}>{t("features.addWorkout.title")}</Text>
             {/* <Text style={indexStyles.subtitle}> Set up your workout</Text> */}
           </View>
         </View>
         <View style={indexStyles.inputContainer}>
-                <Text style={indexStyles.label}>
-                    Workout Name
-                </Text>
+          <Text style={indexStyles.label}>{t("features.addWorkout.subtitle")}</Text>
           <TextInput
             style={indexStyles.textInput}
             onChangeText={onChangeText}
             value={text}
-            placeholder="My Awesome Workout"
+            placeholder={t("features.addWorkout.placeholder")}
             placeholderTextColor="#8a9832"
           ></TextInput>
-          </View>
+        </View>
         <View style={indexStyles.settingsContainer}>
-        <Text style={indexStyles.label}>
-                    Workout Settings
-                </Text>
+          <Text style={indexStyles.label}>{t("features.addWorkout.subtitle2")}</Text>
           <SettingsCardList />
         </View>
         <View style={indexStyles.mainButtonContainer}>
-          <AddWorkoutButton title="save" callback={() => saveWorkout(settings, text)}/>
+          <AddWorkoutButton
+            title="save"
+            callback={() => saveWorkout(settings, text)}
+          />
         </View>
       </View>
-      <WorkoutSaveModal isVisible={isVisible} onClose={handleClose} title="Confirm" />
+      <WorkoutSaveModal
+        isVisible={isVisible}
+        onClose={handleClose}
+        title="Confirm"
+      />
     </SafeAreaView>
   );
 }
@@ -99,12 +118,12 @@ const indexStyles = StyleSheet.create({
   label: {
     fontFamily: "Russo One",
     fontSize: 16,
-    color: "#fff"
+    color: "#fff",
   },
   inputContainer: {
     width: "100%",
     paddingVertical: 8,
-    gap: 4
+    gap: 4,
   },
   textInput: {
     borderBottomColor: "#8a9832",

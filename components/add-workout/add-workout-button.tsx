@@ -10,6 +10,7 @@ import dayjs from "@/lib/dayjs";
 import { useSQLiteContext } from "expo-sqlite";
 import { drizzle } from "drizzle-orm/expo-sqlite";
 import * as schema from "@/db/schema";
+import { useTranslation } from "react-i18next";
 
 
 type mainActionButtonProps = PropsWithChildren<{
@@ -28,6 +29,7 @@ export default function AddWorkoutButton({
     useWorkoutTimerStore();
   const db = useSQLiteContext();
   const drizzleDb = drizzle(db, { schema });
+  const {t} = useTranslation();
 
   const timeBasedSettings = useMemo(
     () =>
@@ -67,14 +69,14 @@ export default function AddWorkoutButton({
       >
         <View style={mainActionButtonStyles.textContainer}>
           <View style={mainActionButtonStyles.titleSection}>
-            <Text style={mainActionButtonStyles.titleText}>{title}</Text>
+            <Text style={mainActionButtonStyles.titleText}>{t(`features.addWorkout.${title}`)}</Text>
             {icon && <MaterialIcons name={icon} size={24} color="#1D2126" />}
     
           </View>
           <Text style={mainActionButtonStyles.subtitleText}>{`${totalTime} • ${
             cycles && sets ? cycles?.value * sets?.value : ""
-          } intervals ${
-            sets?.value !== 1 ? `• ${sets?.value} sets` : ""
+          } ${t("home.intervals")} ${
+            sets?.value !== 1 ? `• ${sets?.value} ${t("home.sets")}` : ""
           }`}</Text>
         </View>
       </Pressable>
