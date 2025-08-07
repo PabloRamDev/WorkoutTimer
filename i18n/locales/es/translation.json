@@ -8,7 +8,8 @@
     "exit subtitle": "¿Deseas salir de la aplicación?",
     "cancel": "Cancelar",
     "yes": "Si",
-    "sets": "Series"
+    "sets": "Series",
+    "restore" : "Reiniciar valores"
   },
   "workoutSettings": {
     "preparation": "preparación",

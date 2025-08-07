@@ -10,6 +10,7 @@ import { workoutSettings } from '@/lib/workout-settings';
 import { useWorkoutSettingsStore } from '@/state/workout-settings-store';
 import { validatePathConfig } from 'expo-router/build/fork/getPathFromState-forks';
 import { restoreWorkoutValues } from '@/db/mutations';
+import { useTranslation } from 'react-i18next';
 
 export default function RestoreWorkoutButton() {
 
@@ -23,15 +24,6 @@ export default function RestoreWorkoutButton() {
     ) => {
       for (const setting of settings) {
         await restoreWorkoutValues(setting.value, workoutId, setting.id)
-        // await drizzleDb
-        //   .update(schema.workoutValues)
-        //   .set({ value: setting.value})
-        //   .where(
-        //     and(
-        //       eq(schema.workoutValues.workoutId, workoutId),
-        //       eq(schema.workoutValues.settingsId, setting.id)
-        //     )
-        //   );
       }
 
       setSettings(workoutSettings.filter(value => value.id !== 7));
@@ -39,11 +31,13 @@ export default function RestoreWorkoutButton() {
       setCurrentWokroutId(1)
       setIsUpdated(false);
     };
+
+    const {t} = useTranslation();
   return (
     <Pressable style={saveWorkoutButtonStyles.container} onPress={() => updateDefaultWorkoutValues(workoutSettings, 1) }>
         <MaterialIcons name='autorenew' color={"#E6FD54"} size={32} />
         <Text style={saveWorkoutButtonStyles.text}>
-          Restore Defaults
+          {t("home.restore")}
         </Text>
     </Pressable>
   )
